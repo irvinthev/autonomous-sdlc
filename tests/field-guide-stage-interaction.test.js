@@ -20,7 +20,7 @@ test('chapter renders only a compact, fictional case reference, not an eight-sta
   createElement:node,
   getElementById(name){return name==='main-content'?anchor:null}
  };
- const loc={pathname:'/pr-approval-playground-public/engineering-blueprint.html',search:'',hash:''};
+ const loc={pathname:'/autonomous-sdlc/v2/field-guide.html',search:'',hash:''};
  let writes=0;const location=new Proxy(loc,{set(target,key,value){writes++;target[key]=value;return true}});
  const window={};
  vm.runInNewContext(source,{document,location,window,URLSearchParams});
