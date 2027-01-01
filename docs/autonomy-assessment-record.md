@@ -1,6 +1,6 @@
-# Autonomy Assessment Record — v0.2.1
+# Autonomy Assessment Record — Version 0.9 companion (methodology v0.2.1)
 
-Working educational template; not a certification, risk score, management authorization or independent assurance opinion. Complete for one actual capability and relevant scope. Retain evidence securely in your organization's approved systems; do not enter confidential records into the public playground. Expand only the assertions that matter to the proposed authority.
+Working educational template; not a certification, risk score, management authorization or independent assurance opinion. Complete for one actual capability and relevant scope. Retain evidence securely in your organization's approved systems; do not enter confidential records into public tools or repositories. This template accompanies the Version 0.9 Public Research Edition; practitioner validation is outstanding. Expand only the assertions that matter to the proposed authority.
 
 ## Intake
 - Capability, purpose, proposal, affected scope/environment, effective versions and assessment date/period:
