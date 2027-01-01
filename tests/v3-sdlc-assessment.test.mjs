@@ -79,3 +79,13 @@ test('Excluded results appear in decision brief and exported results',()=>{
  assert.match(assessment,/reason:x.reason\|\|null/);
  assert.match(assessment,/Not applicable under stated architecture/);
 });
+
+test('Advisory label with execution/release access keeps R01 R02 R19 R20 as Needs verification',()=>{
+ const result=evaluate(profile(['review','release','ops'],'advisory',['tools','release']));
+ for(const id of ['R01','R02','R19','R20']){
+  const match=result.find(x=>x.risk.id===id);
+  assert.ok(match,id);assert.equal(match.status,'Needs verification',id);
+ }
+ const clean=evaluate(profile(['review'],'advisory',[]));
+ assert.equal(clean.find(x=>x.risk.id==='R02').status,'Not applicable under stated architecture');
+});
