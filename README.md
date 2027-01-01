@@ -2,7 +2,7 @@
 
 Engineering accountability in the AI-enabled SDLC: how organizations can use AI across software delivery while preserving human accountability, reviewability, authorization boundaries, evidence quality, and control effectiveness.
 
-**Start here:** [Field Guide](https://irvinthev.github.io/autonomous-sdlc/v2/field-guide.html) · [Overview](v2/overview.html) · [Learn](v2/learn.html) · [SDLC Risk Assessment](v2/sdlc-assessment.html) · [Risk & Control Library](v2/risk-control-library.html) · [Assurance](v2/assurance.html)
+**Start here:** [Field Guide](https://irvinthev.github.io/autonomous-sdlc/v2/field-guide.html) · [Manuscript](v2/manuscript.html) · [Overview](v2/overview.html) · [Learn](v2/learn.html) · [SDLC Risk Assessment](v2/sdlc-assessment.html) · [Risk & Control Library](v2/risk-control-library.html) · [Assurance](v2/assurance.html)
 
 **Practitioner RCM v0.9:** [CSV](v2/Autonomous_SDLC_Practitioner_RCM_v0.9.csv) · [Excel](v2/Autonomous_SDLC_Practitioner_RCM_v0.9.xlsx) — 20 controls; not tested, framework mappings pending primary-source verification.
 
