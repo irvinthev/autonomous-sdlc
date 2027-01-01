@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI SDLC Risk Assessment | Field Guide</title><link rel="stylesheet" href="./site.css"><style>
+.field-hero{max-width:960px;padding:18px 0 32px}.field-hero h1{font-size:clamp(32px,5vw,60px);line-height:1.08;letter-spacing:-.035em;margin:12px 0}.field-hero p{max-width:860px;font-size:18px;color:var(--site-muted)}.field-kicker{font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--site-mint);font-size:12px}.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px;margin:18px 0 34px}.field-card{border:1px solid var(--site-border);border-radius:12px;padding:20px;background:var(--site-panel);color:var(--site-text);text-decoration:none;display:block}.field-card:hover,.field-card:focus-visible{border-color:var(--site-mint)}.field-card h3{margin:5px 0 10px;font-size:19px}.field-card p{margin:0;color:var(--site-muted);font-size:14px}.field-card small{color:var(--site-mint);font-weight:750;text-transform:uppercase;letter-spacing:.08em}.field-section{padding:26px 0;border-top:1px solid var(--site-border)}.field-section h2{font-size:25px;line-height:1.25;margin:0 0 12px}.field-section p,.field-section li{color:var(--site-muted)}.field-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}.field-button{display:inline-block;border:1px solid var(--site-mint);color:#061c24;background:var(--site-mint);padding:11px 17px;border-radius:8px;font-weight:800;text-decoration:none}.field-secondary{display:inline-block;border:1px solid var(--site-border);color:var(--site-mint);padding:11px 17px;border-radius:8px;font-weight:700;text-decoration:none}.field-note{border-left:3px solid var(--site-mint);padding:12px 18px;background:var(--site-panel);font-size:14px;color:var(--site-muted);margin:24px 0}.field-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;list-style:none;padding:0}.field-steps li{border:1px solid var(--site-border);border-radius:10px;padding:13px;background:var(--site-panel)}.field-steps li b{display:block;color:var(--site-text)}.field-steps li span{font-size:13px}.field-table{width:100%;border-collapse:collapse}.field-table th,.field-table td{padding:13px;border-bottom:1px solid var(--site-border);text-align:left;vertical-align:top;font-size:14px}.field-table th{color:var(--site-mint)}.field-table td{color:var(--site-muted)}.field-overflow{overflow-x:auto}.field-overflow table{min-width:620px}@media(max-width:620px){.field-hero p{font-size:16px}.field-table th,.field-table td{padding:10px}}
+
+/* One linked risk-to-assurance investigation; existing register remains source of risk definitions. */
+.connected-investigation{border:1px solid #426779;border-radius:12px;background:#102c3c;margin:14px 0 23px}
+.connected-investigation summary{cursor:pointer;padding:16px 18px;color:#eaf8f7;display:grid;gap:5px;min-height:58px}
+.connected-investigation summary:focus-visible{outline:2px solid var(--site-mint);outline-offset:3px}
+.connected-investigation summary strong{font-size:18px}.ci-kicker{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--site-mint)}
+.ci-summary-hint{color:#b8d2dd;font-size:13px}.ci-content{padding:3px 18px 18px}.ci-context,.ci-footnote{color:#bad0da;font-size:13px;line-height:1.6}
+.ci-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ci-grid section{border:1px solid #3e6173;border-radius:9px;background:#183849;padding:14px}
+.ci-grid h3{font-size:13px;color:#b7f1e2;margin:0 0 7px}.ci-grid p{font-size:13px;line-height:1.6;color:#e1edf1;margin:0}
+.ci-actions{display:flex;gap:10px 22px;flex-wrap:wrap}.ci-actions a{color:var(--site-mint);font-weight:750;font-size:13px}
+@media(max-width:650px){.ci-grid{grid-template-columns:1fr}.connected-investigation summary{padding:14px}.ci-content{padding:3px 14px 14px}}
+
+/* Small scenario-first, SAIF-inspired risk-management explorer. */
+.risk-explorer{border:1px solid #416b7a;border-radius:14px;background:#112b3b;padding:clamp(14px,2.4vw,24px);margin:10px 0 28px}
+.risk-explorer-heading h2{font-size:clamp(23px,3vw,30px);line-height:1.22;margin:8px 0}.risk-explorer-heading p{color:#c4d9e3;max-width:860px;font-size:14px}
+.risk-context{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:9px;margin:20px 0 14px}
+.risk-context>div,.risk-map-step,.risk-detail-grid article,.risk-treatment{background:#193748;border:1px solid #466b7a;border-radius:9px;padding:14px}
+.risk-meta,.risk-map-step span,.risk-detail-grid article>span{display:block;color:#abf0df;font-size:10px;font-weight:800;letter-spacing:.075em;margin-bottom:8px}
+.risk-context strong{font-size:13px;line-height:1.5}.risk-rmf-line{display:flex;flex-wrap:wrap;gap:6px 12px;background:#112735;border-radius:7px;padding:11px;margin:0 0 20px;font-size:12px}.risk-rmf-line strong{color:#a4edda}.risk-rmf-line span{color:#c5dbe3}
+.risk-explorer>h3,.risk-treatment h3{font-size:17px;margin:18px 0 10px}
+.risk-featured-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.risk-featured-choices button{background:#163648;border:1px solid #587b8b;border-radius:9px;padding:15px;text-align:left;color:#f0f8fb;cursor:pointer;font:inherit;min-height:120px;display:flex;flex-direction:column;gap:7px}
+.risk-featured-choices button[aria-pressed=true]{border-color:#a4edda;background:#24504d;box-shadow:inset 0 0 0 1px #a4edda}
+.risk-featured-choices button:focus-visible{outline:3px solid #a4edda;outline-offset:3px}
+.risk-featured-choices button span{color:#a4edda;font-size:10px;font-weight:800;letter-spacing:.07em}
+.risk-featured-choices button strong{font-size:15px}.risk-featured-choices button small{color:#c4dce5;font-size:12px}
+.risk-map{display:grid;grid-template-columns:1fr 20px 1fr 20px 1fr;gap:8px;align-items:stretch;margin:16px 0 20px}
+.risk-map-step{min-height:98px}.risk-map-step strong{display:block;color:#eaf8f5;font-size:13px;line-height:1.5}
+.risk-map-arrow{align-self:center;color:#a4edda;font-size:22px;text-align:center}
+.risk-selected-heading h3{font-size:23px;margin:6px 0}.risk-selected-heading p{color:#cbdde5;font-size:14px}
+.risk-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:15px 0}
+.risk-detail-grid article h4{font-size:15px;margin:0 0 7px;color:#f1f9fc}
+.risk-detail-grid article p{font-size:13px;color:#d0e0e8;line-height:1.6;margin:0}
+.risk-treatment h3{margin:0 0 8px}.risk-treatment p{color:#cfdee7;font-size:13px;line-height:1.6}
+.risk-explorer-links{display:flex;gap:11px 23px;flex-wrap:wrap;margin:15px 0}.risk-explorer-links a{color:#a4edda;font-size:13px;font-weight:750}
+.risk-explorer-limit{font-size:12px;color:#adc7d4;line-height:1.6}
+@media(max-width:850px){.risk-context{grid-template-columns:1fr}.risk-featured-choices{grid-template-columns:1fr}.risk-featured-choices button{min-height:0}}
+@media(max-width:620px){.risk-detail-grid{grid-template-columns:1fr}.risk-map{grid-template-columns:1fr;gap:5px}.risk-map-arrow{transform:rotate(90deg)}}
+
+.risk-main-hero{display:block}.risk-audience{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 17px;border:1px solid #456b7d;background:#163647;border-radius:10px;padding:15px;margin:14px 0;font-size:13px;color:#d4e7ec}.risk-audience>strong{grid-column:1/-1;color:#a4edda}.risk-audience b{color:#f0f9f7}
+.risk-more-tools{margin:26px 0 13px;border-top:1px solid #466a7a;padding:20px 0 0}.risk-more-tools h2{font-size:23px;margin:5px 0}.risk-more-tools p{font-size:13px;color:#c6dbe5;max-width:810px}
+.risk-deeper,.risk-library-detail{border:1px solid #466a7c;background:#153345;border-radius:10px;padding:0 15px;margin:12px 0}.risk-deeper summary,.risk-library-detail summary{cursor:pointer;min-height:44px;padding:15px 0;color:#a4edda;font-size:14px;font-weight:750}.risk-deeper>p,.risk-library-detail>p{font-size:13px;color:#cbdee7;line-height:1.65}
+.risk-rmf-detail summary{cursor:pointer;padding:12px 0;color:#a4edda}.risk-library-detail summary{display:grid;gap:5px}.risk-library-detail summary strong{font-size:19px;color:#e9f7f5}.risk-library-detail summary span:last-child{color:#c6d9e4;font-size:13px;font-weight:400}
+@media(max-width:650px){.risk-audience{grid-template-columns:1fr}.risk-detail-grid{grid-template-columns:1fr}}
+.risk-explorer-links a#risk-engineering-next{display:inline-block;padding:9px 13px;border:1px solid #7cbba8;border-radius:8px;background:#17483f;color:#e9fff7;text-decoration:none}.risk-explorer-links a#risk-engineering-next:hover,.risk-explorer-links a#risk-engineering-next:focus-visible{background:#256052}
+/* Risk Assessment investigation-first presentation. Existing scenario and tab logic are unchanged. */
+
+/* PR #152 second-pass UX — risk investigation is primary; framework/tools are secondary. */
+.risk-dashboard .risk-featured-choices{margin:13px 0 24px}
+.risk-dashboard .risk-featured-choices button{min-height:133px}
+.risk-dashboard .risk-story-progress{border-top:1px solid var(--site-border);padding-top:20px;margin:17px 0;color:var(--site-mint);font-size:11px;font-weight:800;letter-spacing:.07em;line-height:1.8}
+.risk-dashboard .risk-story-progress span{color:var(--site-muted);padding:0 5px}
+.risk-dashboard .risk-selected-heading{margin:15px 0 23px}
+.risk-dashboard .risk-story-subheading{font-size:18px;margin:21px 0 12px}
+.risk-dashboard .risk-visible-safeguard{margin:15px 0}
+.risk-dashboard .risk-visible-safeguard article{border:1px solid #4d7e79;border-radius:11px;background:#143b3d;padding:19px}
+.risk-dashboard .risk-visible-safeguard article>span{font-size:12px;font-weight:800;color:var(--site-mint)}
+.risk-dashboard .risk-visible-safeguard h4{font-size:18px;margin:9px 0}
+.risk-dashboard .risk-visible-safeguard p{font-size:14px;line-height:1.7;color:#d7e6eb;margin:0}
+.risk-dashboard .risk-story-decision-label{font-size:11px;font-weight:800;color:var(--site-mint);letter-spacing:.09em}
+.risk-dashboard .risk-investigation-further{margin:27px 0 12px;padding-top:20px;border-top:1px solid var(--site-border)}
+.risk-dashboard .risk-investigation-further>h3{font-size:20px;margin:0 0 7px}
+.risk-dashboard .risk-investigation-further>p{font-size:13px;color:var(--site-muted)}
+.risk-dashboard .risk-context-details{margin:18px 0;border:1px solid var(--site-border);border-radius:10px;padding:0 16px}
+.risk-dashboard .risk-context-details>summary{cursor:pointer;padding:14px 0;font-size:14px;font-weight:750;color:var(--site-mint)}
+.risk-dashboard .risk-context-details .risk-context{margin:12px 0}
+.risk-dashboard .risk-advanced-heading{margin:34px 0 16px;padding:22px;border:1px solid var(--site-border);border-radius:12px;background:#102738;scroll-margin-top:18px}
+.risk-dashboard .risk-advanced-heading h2{font-size:clamp(23px,2.6vw,29px);margin:8px 0}
+.risk-dashboard .risk-advanced-heading p{font-size:14px;color:var(--site-muted);margin:0}
+.risk-dashboard .risk-primary-categories{margin-top:14px}
+.risk-dashboard .risk-more-tools{margin-top:25px}
+@media(max-width:650px){.risk-dashboard .risk-story-progress{font-size:10px}.risk-dashboard .risk-visible-safeguard article{padding:15px}.risk-dashboard .risk-advanced-heading{padding:15px}.risk-dashboard .risk-featured-choices button{min-height:94px}}
+
+.risk-dashboard .risk-main-hero{padding-top:24px!important;padding-bottom:20px!important;max-width:1200px}
+.risk-dashboard .risk-main-hero h1{max-width:1150px;font-size:clamp(33px,4.5vw,54px);letter-spacing:-.035em;line-height:1.12}
+.risk-dashboard .risk-main-hero .risk-hero-lead{font-size:clamp(16px,1.65vw,19px);color:var(--site-muted);max-width:950px;line-height:1.6;margin:14px 0 0}
+.risk-dashboard .risk-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:23px 0 0}
+.risk-dashboard .risk-hero-actions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.risk-dashboard .risk-explorer{margin:13px 0 30px;padding:clamp(18px,3vw,28px);border:1px solid var(--site-border);border-radius:15px;background:#102738;scroll-margin-top:20px}
+.risk-dashboard .risk-explorer-heading h2{max-width:1040px;font-size:clamp(25px,3vw,32px);line-height:1.22}
+.risk-dashboard .risk-explorer-heading>p{max-width:840px;color:var(--site-muted);font-size:15px}
+.risk-dashboard .risk-investigation-preface{margin:15px 0 19px;color:#b7ccd9;font-size:12px;line-height:1.6}
+.risk-dashboard .risk-featured-choices{margin-top:16px}
+.risk-dashboard .risk-featured-choices button{min-height:125px;line-height:1.5;border-radius:10px}
+.risk-dashboard .risk-primary-categories{margin:18px 0 24px;scroll-margin-top:20px}
+.risk-dashboard .risk-primary-categories h2{font-size:clamp(24px,2.7vw,29px)}
+.risk-dashboard .risk-category-grid a{min-height:200px;border-radius:11px}
+.risk-dashboard .risk-approach-disclosure{margin:12px 0 25px;border:1px solid var(--site-border);border-radius:11px;background:#102738;padding:0 18px}
+.risk-dashboard .risk-approach-disclosure summary{font-size:14px;color:var(--site-mint);font-weight:750;padding:15px 3px;cursor:pointer}
+.risk-dashboard .risk-approach-disclosure .guide-orientation{margin:4px 0 16px;padding:0;border:0;background:transparent}
+.risk-dashboard .risk-explorer .risk-context{margin-bottom:20px}
+@media(max-width:650px){.risk-dashboard .risk-hero-actions{flex-direction:column}.risk-dashboard .risk-hero-actions a{width:100%}.risk-dashboard .risk-main-hero h1{font-size:clamp(31px,8vw,39px)}.risk-dashboard .risk-explorer{padding:15px}.risk-dashboard .risk-featured-choices button{min-height:95px}}
+
+</style><style>
+.operating-panel{border:1px solid #486a7b;background:#102b3b;border-radius:15px;padding:20px;margin:20px 0 32px}.operating-panel h2{margin-top:0}.operating-note{color:#bdd3de;font-size:14px;line-height:1.6}.operating-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:20px 0}.operating-fields label{display:flex;flex-direction:column;gap:8px;color:#e6f4f5;font-weight:700;font-size:14px}.operating-fields select{width:100%;max-width:100%;color:#edf8fa;background:#17394b;border:1px solid #7294a2;border-radius:7px;padding:11px;font:inherit;min-height:48px}.operating-fields select:focus-visible,.operating-panel button:focus-visible{outline:3px solid #9de8d4;outline-offset:2px}.operating-controls{display:flex;gap:12px;flex-wrap:wrap}.operating-controls button{cursor:pointer;border:1px solid #9de8d4;border-radius:8px;background:#9de8d4;color:#06212a;padding:11px 16px;font-weight:800}.operating-controls button[type=button]{background:transparent;color:#b0f1df}.operating-results{border-top:1px solid #466778;margin-top:22px;padding-top:22px}.operating-results h3{font-size:20px}.operating-finding{border:1px solid #456678;border-radius:10px;padding:16px;margin:12px 0;background:#143347}.operating-finding h3{font-size:17px;margin:0 0 10px}.operating-finding p{color:#d1e3e9;font-size:14px;margin:8px 0;line-height:1.6}.operating-finding a{color:#9de8d4}
+.operating-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}.operating-example{min-width:0;min-height:194px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:9px;background:#143448;color:#e9f8ff;border:1px solid #526f80;border-radius:12px;padding:19px;cursor:pointer;font:inherit;line-height:1.45}.operating-example strong{font-size:20px;line-height:1.2}.operating-example span:not(.operating-example-kicker):not(.operating-example-action){color:#c8dae3;font-size:14px}.operating-example-kicker{color:#a4edda;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:800}.operating-example-action{color:#a4edda;font-size:13px;font-weight:800;margin-top:auto}.operating-example:hover,.operating-example[aria-pressed=true]{border-color:#a4edda;background:#1a4353}.operating-example:focus-visible{outline:3px solid #a4edda;outline-offset:3px}.operating-advanced{margin-top:20px;border-top:1px solid #466778;padding-top:16px}.operating-advanced summary{cursor:pointer;color:#a4edda;font-weight:800;padding:9px 0}.operating-advanced[open] summary{margin-bottom:8px}.operating-results{scroll-margin-top:16px}.operating-results h3:focus{outline:3px solid var(--site-mint);outline-offset:4px}.operating-takeaways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.operating-takeaways section{padding:14px;background:#143448;border:1px solid #456678;border-radius:10px}.operating-takeaways h4{margin:0 0 9px;color:#a4edda;font-size:14px}.operating-takeaways p{margin:0;color:#d1e3e9;font-size:14px;line-height:1.6}.operating-evidence{margin:18px 0;border-top:1px solid #466778;padding-top:14px}.operating-evidence summary{cursor:pointer;color:#a4edda;font-weight:800;padding:10px 0}@media(max-width:820px){.operating-takeaways{grid-template-columns:1fr}}@media(max-width:820px){.operating-examples{grid-template-columns:1fr}.operating-example{min-height:0}.operating-example strong{font-size:18px}}.operating-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.operating-next a{display:flex;flex-direction:column;gap:5px;padding:14px 16px;border:1px solid var(--site-border);border-radius:10px;background:#143448;text-decoration:none;color:var(--site-mint)}.operating-next a span{font-size:13px;line-height:1.5;color:#d1e3e9}.operating-next a:hover,.operating-next a:focus-visible{border-color:var(--site-mint)}@media(max-width:820px){.operating-next{grid-template-columns:1fr}}</style><link rel="stylesheet" href="./shared-pipeline-context.css?v=1"><style>
+#risk-assessment-guide a,#risk-register a{color:var(--site-mint)}#risk-assessment-guide .field-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.register-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.register-filters label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--site-text);font-weight:700}
+.register-filters select{min-height:44px;background:#17394b;border:1px solid #7594a4;border-radius:8px;padding:10px;color:#eaf5f7;font:inherit;width:100%}
+.register-count{font-size:13px;color:var(--site-muted)}.register-list{display:grid;gap:9px;margin:12px 0}
+.register-risk{background:#112b3b;border:1px solid #466678;border-radius:10px}
+.register-risk summary{display:flex;align-items:center;gap:12px;padding:15px;cursor:pointer;min-height:56px;flex-wrap:wrap;color:#edf8f6}
+.register-risk summary strong{font-size:15px;flex:1;min-width:190px}.register-id{color:#a4edda;font-size:12px;font-weight:800}
+.register-functions{color:#bfd2df;font-size:12px}.register-risk-body{padding:4px 18px 18px;border-top:1px solid #355368}
+.register-risk-body section{padding:8px 0}.register-risk-body h4{font-size:12px;color:#a4edda;margin:9px 0 4px}
+.register-risk-body p{font-size:13px;line-height:1.6;margin:0;color:#d6e5eb}
+.register-risk-body .register-related{margin:13px 0}.register-risk-body .register-unknown{border-left:3px solid #8da6b5;padding:9px 11px;background:#1c3c4b}
+.register-download{cursor:pointer;background:#9de8d4;color:#06212a;border:0;border-radius:8px;padding:12px 16px;min-height:44px;font:inherit;font-weight:800}
+@media(max-width:780px){#risk-assessment-guide .field-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.register-filters{grid-template-columns:1fr}}
+</style><link rel="stylesheet" href="./risk-dashboard-v04.css?v=engineering-dark-1"><link rel="stylesheet" href="./guided-investigation.css"><style>
+/* Progressive disclosure: preserve reference depth without front-loading secondary content. */
+details.field-deep-dive{margin:18px 0;border:1px solid var(--site-border,#4d6875);border-radius:12px;background:var(--site-panel,#112d3c);overflow:visible}
+details.field-deep-dive>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:14px 18px;color:var(--site-text,#e8f5f5)}
+details.field-deep-dive>summary::-webkit-details-marker{display:none}
+details.field-deep-dive>summary:focus-visible{outline:3px solid var(--site-mint,#a4edda);outline-offset:3px}
+details.field-deep-dive .field-deep-dive-label{display:block;font-size:15px;font-weight:750;line-height:1.4}
+details.field-deep-dive .field-deep-dive-hint{display:block;font-size:12px;color:var(--site-muted,#bfd0d8);margin-top:3px;line-height:1.4}
+details.field-deep-dive .field-deep-dive-chevron{flex-shrink:0;font-size:19px;color:var(--site-mint,#a4edda)}
+details.field-deep-dive[open] .field-deep-dive-chevron{transform:rotate(180deg)}
+details.field-deep-dive>section{margin:0 14px 16px}
+@media(max-width:600px){details.field-deep-dive>summary{padding:13px 14px}details.field-deep-dive>section{margin:0 10px 12px}}
+</style><style>
+/* Risk taxonomy is a navigation layer, not a second risk register. */
+.risk-primary-categories{margin:18px 0 24px;padding:clamp(16px,2.5vw,24px);border:1px solid #456e78;border-radius:14px;background:#102f3e}
+.risk-primary-categories h2{font-size:clamp(24px,3.3vw,34px);margin:8px 0 9px;line-height:1.2}
+.risk-primary-categories>p{color:#c7dce5;line-height:1.6;font-size:14px;max-width:900px}
+.risk-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.risk-category-grid a{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:225px;padding:18px;border-radius:11px;border:1px solid #547786;background:#17394b;color:#eaf7f7;text-decoration:none}
+.risk-category-grid a:hover,.risk-category-grid a:focus-visible{border-color:#a4edda;background:#1e4653}
+.risk-category-grid a:focus-visible{outline:3px solid #a4edda;outline-offset:3px}
+.risk-category-grid strong{font-size:19px;line-height:1.25}
+.risk-category-grid a>span:not(.risk-category-number){color:#e0ecf1;font-size:14px;line-height:1.5}
+.risk-category-grid small{color:#b9d1dc;font-size:12px;line-height:1.5}
+.risk-category-grid em{font-style:normal;color:#a4edda;font-weight:800;font-size:13px;margin-top:auto}
+.risk-category-number{font-size:11px;font-weight:800;letter-spacing:.08em;color:#a4edda}
+.risk-category-note{font-size:12px!important;color:#b2cad4!important;margin-bottom:0}
+@media(max-width:840px){.risk-category-grid{grid-template-columns:1fr}.risk-category-grid a{min-height:0}}
+</style><style>
+/* Risk flow: color communicates failure progression, not assessed severity or effectiveness. */
+.risk-map-step{position:relative;border-left-width:5px;min-height:108px}
+.risk-map-step:nth-child(1){background:#443523;border-color:#b9905b;border-left-color:#f2b86b}
+.risk-map-step:nth-child(3){background:#482b36;border-color:#b26775;border-left-color:#fa8c94}
+.risk-map-step:nth-child(5){background:#193b53;border-color:#4a8fb1;border-left-color:#82c7f5}
+.risk-map-step:nth-child(1)>span{color:#ffd395}
+.risk-map-step:nth-child(3)>span{color:#ffb5bc}
+.risk-map-step:nth-child(5)>span{color:#a6ddff}
+.risk-map-step strong{color:#fff8f3}
+.risk-map-arrow{color:#9cb9c8;font-weight:700}
+.risk-map-step:nth-child(5)::after{content:"Illustrative safeguard — effectiveness not assessed";display:block;font-size:11px;line-height:1.5;color:#c3dae8;margin-top:8px}
+.risk-featured-choices button:nth-child(1){border-left:4px solid #f2b86b}
+.risk-featured-choices button:nth-child(2){border-left:4px solid #b6a2f4}
+.risk-featured-choices button:nth-child(3){border-left:4px solid #82c7f5}
+.risk-featured-choices button[aria-pressed=true]{background:#234751;box-shadow:inset 0 0 0 1px #a4edda}
+@media(max-width:620px){.risk-map-step{min-height:0;padding:16px}.risk-map-arrow{font-size:23px;line-height:1.1;padding:2px 0}}
+</style><link rel="stylesheet" href="./page-orientation.css?v=1"><style>
+/* Scenario-to-SDLC context: semantic markers, not operating status. */
+.risk-sdlc-trace{border:1px solid #557789;border-radius:10px;background:#122f40;padding:17px;margin:18px 0}
+.risk-sdlc-trace h3{font-size:18px;margin:8px 0}.risk-sdlc-trace>p{font-size:13px;color:#c9dce4;line-height:1.6;margin:8px 0 15px}
+.risk-sdlc-legend{display:flex;gap:8px 20px;flex-wrap:wrap;margin:13px 0;font-size:12px;color:#e2f1f3}
+.risk-sdlc-legend span{display:inline-flex;align-items:center;gap:7px}
+.risk-sdlc-legend i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.risk-legend-introduced{background:#f2b86b}.risk-legend-exposed{background:#fa8c94}.risk-legend-mitigated{background:#82c7f5}
+.risk-sdlc-stages{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.risk-sdlc-stage{font:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:100px;text-align:left;background:#19394b;border:1px solid #55788b;color:#f0f8fb;padding:11px 9px;border-radius:8px;cursor:pointer;min-width:0}
+.risk-sdlc-stage strong{font-size:12px;line-height:1.3}
+.risk-sdlc-stage:hover,.risk-sdlc-stage[aria-pressed=true]{background:#28505b;border-color:#a4edda}
+.risk-sdlc-stage[aria-pressed=true]{box-shadow:inset 0 0 0 1px #a4edda}
+.risk-sdlc-stage:focus-visible{outline:3px solid #a4edda;outline-offset:2px}
+.risk-sdlc-status{display:flex;gap:4px;flex-wrap:wrap}
+.risk-sdlc-chip{display:inline-block;font-size:10px;font-weight:750;line-height:1.3;border-radius:4px;padding:4px 5px;color:#fff}
+.risk-sdlc-chip.risk-sdlc-introduced{background:#664b28;color:#ffe0ae}
+.risk-sdlc-chip.risk-sdlc-exposed{background:#743a48;color:#ffe0e3}
+.risk-sdlc-chip.risk-sdlc-mitigated{background:#235a7b;color:#d3edff}
+.risk-sdlc-unmapped{color:#8ca8b7}
+.risk-sdlc-detail{margin:11px 0 0;padding:15px;background:#193b4d;border:1px solid #4c7183;border-radius:9px}
+.risk-sdlc-stage-title{display:block;color:#f1f9fc;font-size:15px;margin-bottom:9px}
+.risk-sdlc-event{font-size:13px;color:#e3eef2;line-height:1.55;margin:8px 0;border-left:3px solid;padding-left:10px}
+.risk-sdlc-event span{font-weight:800}
+.risk-sdlc-event.risk-sdlc-introduced{border-color:#f2b86b}.risk-sdlc-event.risk-sdlc-exposed{border-color:#fa8c94}.risk-sdlc-event.risk-sdlc-mitigated{border-color:#82c7f5}
+.risk-sdlc-links{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:13px}
+.risk-sdlc-links a{font-size:12px;color:#a4edda;font-weight:750}
+.risk-sdlc-empty{color:#cbdde5;font-size:13px}.risk-sdlc-trace .risk-sdlc-note{color:#afc5d0;font-size:11px;margin:12px 0 0}
+@media(max-width:1050px){.risk-sdlc-stages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.risk-sdlc-trace{padding:13px}.risk-sdlc-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.risk-sdlc-stage{min-height:88px}}
+
+/* Chapter orientation before the first failure investigation. */
+.risk-dashboard .risk-chapter-guide{border:1px solid #4b7483;background:#102d3d;border-radius:13px;padding:19px 21px;margin:10px 0 24px}
+.risk-dashboard .risk-chapter-guide-header p{margin:7px 0 14px;color:#c9dce3;font-size:14px;line-height:1.6;max-width:950px}
+.risk-dashboard .risk-chapter-guide ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;list-style:none;padding:0;margin:0}
+.risk-dashboard .risk-chapter-guide li{min-width:0}
+.risk-dashboard .risk-chapter-guide a{display:flex;flex-direction:column;gap:6px;height:100%;min-height:113px;padding:13px 15px;border:1px solid #4c7483;background:#19394b;border-radius:9px;color:#eef8f8;text-decoration:none}
+.risk-dashboard .risk-chapter-guide a:hover,.risk-dashboard .risk-chapter-guide a:focus-visible{border-color:#a4edda;background:#1c4754}
+.risk-dashboard .risk-chapter-guide a span{color:#a4edda;font-size:10px;letter-spacing:.07em;font-weight:850}
+.risk-dashboard .risk-chapter-guide a strong{font-size:15px;line-height:1.3}
+.risk-dashboard .risk-chapter-guide a small{font-size:12px;line-height:1.5;color:#c3d6e0}
+.risk-dashboard #risk-explorer{scroll-margin-top:22px}
+.risk-dashboard .risk-framework-disclosure>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:7px 13px;min-height:44px;cursor:pointer}
+.risk-dashboard .risk-framework-disclosure>summary small{font-size:12px;font-weight:500;color:#bbd1dc}
+.risk-dashboard .risk-framework-disclosure #risk-assessment-guide{scroll-margin-top:20px}
+@media(max-width:650px){
+ .risk-dashboard .risk-chapter-guide{padding:15px;margin:8px 0 19px}
+ .risk-dashboard .risk-chapter-guide ol{grid-template-columns:1fr;gap:8px}
+ .risk-dashboard .risk-chapter-guide a{min-height:0;padding:12px 13px;gap:4px}
+ .risk-dashboard .risk-chapter-guide-header p{font-size:13px}
+ .risk-dashboard #risk-assessment-guide .field-steps{grid-template-columns:1fr;gap:8px}
+ .risk-dashboard #risk-assessment-guide .field-steps li{min-width:0;padding:13px 15px}
+ .risk-dashboard #risk-assessment-guide .field-steps li span{font-size:13px;line-height:1.55}
+}
+</style><link rel="stylesheet" href="./field-guide-journey.css"><script defer src="./field-guide-journey.js"></script><link rel="stylesheet" href="./field-guide-v2.css?v=1"><script defer src="./field-guide-v2.js?v=1"></script></head>
+<body class="risk-dashboard"><main class="wrap"><a class="site-skip" href="#main-content">Skip to content</a><header class="site-header"><div class="site-brand-row"><a class="site-brand" href="./index.html">◈ AI SDLC / FIELD GUIDE</a></div><nav class="site-chapters" aria-label="Primary sections"><a href="./index.html">Overview</a><a href="./ai-sdlc-risk.html" aria-current="page">Risk &amp; Governance</a><a href="./engineering-blueprint.html">Engineering &amp; Safeguards</a><a href="./continuous-monitoring.html">Monitoring &amp; Operations</a><a href="./independent-assurance.html">Assurance</a></nav></header>
+<section class="risk-main-hero" id="main-content" tabindex="-1">
+<div><div class="field-kicker">AI-enabled software delivery / Risk &amp; Governance</div><h1>What could go wrong when AI helps decide a change is safe?</h1><p class="risk-hero-lead">Start with what must not happen. Decide what AI may recommend, what it may authorize, who can change the rules, and which unsafe or uncertain changes must always reach a human.</p><div class="risk-hero-actions"><a class="field-button" href="#risk-explorer">Investigate a risk →</a><a class="field-secondary" href="#risk-register">Browse all nine scenarios →</a></div>
+</div>
+
+</section>
+<section class="fg-risk-governance" id="fg-delegated-authority" aria-labelledby="fg-risk-title" style="margin:22px 0 28px;padding:22px;border:1px solid #416071;border-radius:14px;background:#102333">
+<div class="field-kicker">RISK &amp; GOVERNANCE / THINK BEFORE SCORING</div>
+<h2 id="fg-risk-title">Define the decision boundary before evaluating the model</h2>
+<p>CASE-SHARED-01 begins as a small shared-library change. File count and diff size may look harmless while downstream financial or customer-impacting dependencies remain unknown. Risk assessment begins with the potential failure—not the model's low-risk label.</p>
+<ol style="display:grid;gap:10px;padding-left:22px">
+<li><strong>Scope:</strong> What repositories, dependencies and critical paths are deterministically excluded? Who may expand that scope?</li>
+<li><strong>Delegation:</strong> Is AI only advising, classifying, authorizing a qualified change, or affecting release eligibility? Which decisions remain human-owned?</li>
+<li><strong>Governance:</strong> Who owns risk appetite, review thresholds, exception decisions and policy changes? Can a code author modify the controls that judge their own change?</li>
+<li><strong>Uncertainty:</strong> What if two AI reviewers agree on the wrong result, produce different results on identical input, disagree with each other, or miss a shared dependency?</li>
+</ol>
+<p><strong>Management output:</strong> permitted use cases, hard exclusions, mandatory human fallback and owner-approved criteria. Reviewer score distributions do not independently establish authority or acceptable risk.</p>
+<p><a href="./engineering-blueprint.html#fg-build-blueprint">Next: translate the boundary into enforceable engineering requirements →</a></p>
+</section>
+<details class="fg-supplementary-guide" style="margin:15px 0 23px;padding:10px 14px;border:1px solid #416071;border-radius:9px"><summary style="cursor:pointer;font-weight:650;padding:8px 0">Optional chapter walkthrough: investigate, trace, decide</summary>
+<nav class="risk-chapter-guide" aria-label="How to use Risk Assessment" id="risk-chapter-guide">
+ <div class="risk-chapter-guide-header"><span class="field-kicker">HOW TO USE THIS CHAPTER</span><p>Start with a plausible failure—not a risk score. Follow its consequences and safeguards, then identify the decision management needs to make.</p></div>
+ <ol>
+  <li><a href="#risk-explorer"><span>01 / INVESTIGATE</span><strong>Choose what could fail</strong><small>Select a synthetic risk scenario and see its business consequence.</small></a></li>
+  <li><a href="#risk-sdlc-title"><span>02 / TRACE</span><strong>Locate the exposure</strong><small>Inspect where the failure enters the delivery lifecycle and potential safeguards.</small></a></li>
+  <li><a href="#risk-management-decision"><span>03 / DECIDE</span><strong>Identify the management decision</strong><small>Determine what needs to be validated, mitigated or escalated.</small></a></li>
+ </ol>
+</nav>
+
+</details>
+<section class="risk-explorer" id="risk-explorer" aria-labelledby="risk-explorer-title">
+<div class="risk-explorer-heading"><span class="field-kicker">01 / INVESTIGATE A FAILURE</span><h2 id="risk-explorer-title">Start with the failure. Follow it to the decision.</h2><p>Select a credible scenario, trace its effects across the SDLC, then examine the potential safeguards and management decision.</p></div>
+<p class="risk-investigation-preface">The examples below are synthetic teaching scenarios. No likelihood, impact, control effectiveness, or risk acceptance is determined by this guide.</p>
+<h3>Choose a failure scenario</h3>
+<div class="risk-featured-choices" role="group" aria-label="Featured AI SDLC risk scenarios">
+<button type="button" data-featured-risk="RR-02" aria-pressed="false"><span>01 · CLASSIFICATION</span><strong>Unsafe change classified low risk</strong><small>Trusted inputs and eligibility</small></button>
+<button type="button" data-featured-risk="RR-01" aria-pressed="true"><span>02 · AUTHORIZATION</span><strong>Unauthorized automated approval</strong><small>Delegated authority and independence</small></button>
+<button type="button" data-featured-risk="RR-04" aria-pressed="false"><span>03 · RELEASE</span><strong>Deployment bypasses approved controls</strong><small>Production integrity and release paths</small></button>
+</div>
+<div class="risk-story-progress">FAILURE <span aria-hidden="true">→</span> CONSEQUENCE <span aria-hidden="true">→</span> EXPOSURE <span aria-hidden="true">→</span> SAFEGUARD <span aria-hidden="true">→</span> MANAGEMENT DECISION</div><div class="risk-selected-heading" aria-live="polite"><span class="field-kicker" id="risk-selected-id">RR-01 / ILLUSTRATIVE</span><h3 id="risk-selected-title">Unauthorized automated authorization</h3><p id="risk-selected-event">A contributor or administrator can influence the mechanism that authorizes their own change.</p></div>
+<div class="risk-detail-grid"><article><span>01 · BUSINESS CONSEQUENCE</span><h4>Why it matters</h4><p id="risk-why"></p></article>
+<article><span>02 · FAILURE PATH</span><h4>How it could happen</h4><p id="risk-failure"></p></article></div><h3 class="risk-story-subheading">Where the failure creates exposure</h3><div class="risk-map" aria-label="Selected scenario propagation">
+<div class="risk-map-step"><span>INTRODUCED</span><strong id="risk-introduced">Policy or approval privileges</strong></div>
+<div class="risk-map-arrow" aria-hidden="true">→</div>
+<div class="risk-map-step"><span>EXPOSED</span><strong id="risk-exposed">Unauthorized approval or protected merge</strong></div>
+<div class="risk-map-arrow" aria-hidden="true">→</div>
+<div class="risk-map-step"><span>POTENTIALLY MITIGATED</span><strong id="risk-mitigated">Independent rules and identity restrictions</strong></div>
+</div>
+<div class="risk-visible-safeguard"><article><span>03 · SAFEGUARDS</span><h4>What might prevent it</h4><p id="risk-safeguard"></p></article></div>
+<div class="risk-treatment" id="risk-management-decision"><div class="risk-story-decision-label">MANAGEMENT DECISION</div><h3>Assess and decide</h3><p>Apply your organization's risk criteria; these examples do not determine likelihood, impact or acceptance.</p><p id="risk-treatment-question"></p></div><div class="risk-investigation-further"><h3>Inspect the failure across the SDLC</h3><p>Use the stage trace to see where the selected risk arises and what could interrupt it.</p><section class="risk-sdlc-trace" aria-labelledby="risk-sdlc-title">
+ <span class="field-kicker">RISK PROPAGATION / SDLC</span>
+ <h3 id="risk-sdlc-title">Where does this failure enter the delivery lifecycle?</h3>
+ <p>Select a stage to see where the chosen risk is introduced, where it creates exposure, and which safeguards could interrupt it. Stages are taken from the shared seven-stage pipeline.</p>
+ <div class="risk-sdlc-legend" aria-label="Risk propagation legend"><span><i class="risk-legend-introduced"></i>Introduced</span><span><i class="risk-legend-exposed"></i>Exposed</span><span><i class="risk-legend-mitigated"></i>Potential safeguard</span></div>
+ <div id="risk-sdlc-trace"></div>
+ <p class="risk-sdlc-note">Illustrative associations, not observed failures or verified safeguards. A stage can contain multiple roles; an unmarked stage is not necessarily risk-free. The Overview uses eight visual touchpoints; this shared navigation groups them into seven.</p>
+</section>
+<details class="risk-deeper"><summary>Explore safeguards, monitoring and assessment questions</summary><div class="risk-detail-grid">
+<article><span>04 · DECISION RIGHTS</span><h4>What management must decide</h4><p id="risk-decision"></p></article>
+<article><span>05 · CONTINUOUS RESPONSE</span><h4>What to monitor</h4><p id="risk-monitor"></p></article>
+<article><span>06 · ASSESSMENT</span><h4>What remains to evaluate</h4><p id="risk-assess"></p></article></div><p>Possible treatment options include limiting automated authority, strengthening safeguards, requiring human review or suspending an unreliable route. Management owns that decision.</p></details>
+
+</div>
+<div class="risk-explorer-links"><a id="risk-engineering-next" href="./engineering-blueprint.html#technical-requirements">Continue to Engineering: eligibility safeguards →</a><a href="#risk-register">Open the nine-scenario library ↓</a><a href="./engineering-blueprint.html">Explore safeguard implementation →</a><a href="./independent-assurance.html">Examine assurance approach →</a></div>
+<details class="risk-context-details"><summary>Assessment context and NIST AI RMF alignment</summary><div class="risk-context">
+<div><span class="risk-meta">BUSINESS OBJECTIVE</span><strong>Accelerate software delivery while preserving authorized, reliable production changes.</strong></div>
+<div><span class="risk-meta">AI AUTHORITY</span><strong>AI reviews, classifies or conditionally authorizes changes.</strong></div>
+<div><span class="risk-meta">RISK BOUNDARY</span><strong>Management defines acceptable scope and exceptions; model output does not set appetite.</strong></div>
+</div>
+<div class="risk-rmf-line" aria-label="NIST AI RMF alignment"><strong>Govern</strong><span>Set decision rights</span><strong>Map</strong><span>Identify exposure</span><strong>Measure</strong><span>Assess uncertainty</span><strong>Manage</strong><span>Choose treatment</span></div>
+</details>
+<p class="risk-explorer-limit">SAIF-inspired visual pattern; not a reproduction of SAIF's risk taxonomy. NIST AI RMF functions are cross-cutting, not sequential approval gates. All examples are synthetic; no company-specific appetite, assessments, or effectiveness conclusions are asserted.</p>
+</section>
+
+
+<div class="risk-advanced-heading" id="advanced-risk-workspace"><span class="field-kicker">02 / DEEPER ANALYSIS</span><h2>Advanced Risk Assessment Workspace</h2><p>Explore the full scenario library, supporting tools, operating models, inventory, and framework references.</p></div>
+<section class="risk-primary-categories" id="risk-categories" aria-labelledby="risk-categories-title">
+ <div class="field-kicker">EXPLORE THE RISK DOMAINS</div>
+ <h2 id="risk-categories-title">Three risk domains. Nine ways delivery can fail.</h2>
+ <p>Browse all nine illustrative scenarios by domain, then examine relevant safeguards and evidence.</p>
+ <div class="risk-category-grid">
+  <a href="#risk-register" data-risk-category="decision"><span class="risk-category-number">01 / AI DECISIONS</span><strong>AI Decision Risk</strong><span>Can AI reliably assess the changes it is assigned?</span><small>RR-02 · RR-05 — Misclassification and correlated reviewer failures</small><em>Explore 2 scenarios →</em></a>
+  <a href="#risk-register" data-risk-category="governance"><span class="risk-category-number">02 / AUTHORITY</span><strong>Authorization &amp; Governance Risk</strong><span>Is AI operating within independently governed approval authority?</span><small>RR-01 · RR-06 · RR-08 · RR-09 — Approval, drift, overrides and identities</small><em>Explore 4 scenarios →</em></a>
+  <a href="#risk-register" data-risk-category="execution"><span class="risk-category-number">03 / DELIVERY</span><strong>CI/CD Execution Risk</strong><span>Does the pipeline enforce conditions required to merge, deploy and prove the authorized change path?</span><small>RR-03 · RR-04 · RR-07 — Stale approvals, bypasses and incomplete evidence</small><em>Explore 3 scenarios →</em></a>
+ </div>
+ <p class="risk-category-note">Risk category → Risk event → Failure scenario → Impact → Safeguards → Evidence. These are illustrative scenarios, not assessed organizational risks or verified controls.</p>
+</section>
+<section aria-label="Follow a change" style="margin:15px 0 25px;padding:20px;border:1px solid #4d7b7a;border-radius:12px;background:#143c44">
+  <div class="field-kicker">RELATED / FOLLOW A CHANGE</div>
+  <h2 style="font-size:clamp(22px,3vw,29px);margin:9px 0">Explore a separate delivery simulation</h2>
+  <p style="color:#c8dde5;max-width:850px;font-size:14px">Need to follow an actual change through review and deployment? Open the separate interactive simulator.</p>
+  <a class="field-button" href="./scenario-journey.html?scenario=pass" style="margin-top:8px">Explore the interactive pipeline →</a>
+  <p style="font-size:12px;color:#aecbd2;margin:13px 0 0">Illustrative examples; this does not execute the policy evaluator or represent a validated deployment.</p>
+</section>
+<details class="risk-approach-disclosure"><summary>How this risk assessment is structured and how it relates to NIST AI RMF</summary><section class="guide-orientation" aria-label="Risk assessment approach">
+  <p>AI-enabled CI/CD risks are organized into three domains based on key decision points across the software delivery lifecycle, traditional SDLC control objectives, and AI-specific failure scenarios. The approach draws on the <strong>NIST AI Risk Management Framework (Govern, Map, Measure, Manage)</strong>, though the domains are an illustrative grouping rather than an official framework taxonomy.</p>
+  <p>The domains are not exhaustive and connect nine representative risk scenarios to potential impacts, safeguards, and assurance evidence. <strong>Select a domain below</strong> to explore its risks and how they could be managed.</p>
+</section></details>
+<section class="risk-more-tools"><span class="field-kicker">WORKSPACE TOOLS</span><h2>Risk library, inventory, operating models and references</h2><p>Switch between tools without leaving the assessment workspace.</p></section>
+<div class="risk-tabs" role="tablist" aria-label="Risk assessment workspace">
+<button type="button" role="tab" id="tab-register" aria-controls="risk-tab-register" aria-selected="true" data-risk-tab="register">Assessment &amp; Register</button>
+<button type="button" role="tab" id="tab-inventory" aria-controls="risk-tab-inventory" aria-selected="false" data-risk-tab="inventory">AI Inventory &amp; Risk Tracking</button>
+<button type="button" role="tab" id="tab-model" aria-controls="risk-tab-model" aria-selected="false" data-risk-tab="model">Operating Model Explorer</button>
+<button type="button" role="tab" id="tab-guidance" aria-controls="risk-tab-guidance" aria-selected="false" data-risk-tab="guidance">Guidance &amp; References</button>
+</div>
+<section class="risk-tab-panel" id="risk-tab-register" role="tabpanel" aria-labelledby="tab-register">
+
+<details class="risk-frame risk-rmf-detail" aria-labelledby="rmf-approach-title"><summary id="rmf-approach-title"><strong>How NIST AI RMF informs the approach</strong></summary>
+<p>Use four connected functions to structure assessment, from governance and risk identification through validation and ongoing response.</p>
+<div class="rmf-cards">
+<div class="rmf-card"><span class="rmf-icon" aria-hidden="true">♙</span><strong>Govern</strong><p>Set policy, ownership, accountability and risk tolerance.</p></div>
+<div class="rmf-card"><span class="rmf-icon" aria-hidden="true">◎</span><strong>Map</strong><p>Understand the AI system, data flow, affected assets and credible risk scenarios.</p></div>
+<div class="rmf-card"><span class="rmf-icon" aria-hidden="true">⌕</span><strong>Measure</strong><p>Evaluate risk, safeguard design, testing, evidence and uncertainty.</p></div>
+<div class="rmf-card"><span class="rmf-icon" aria-hidden="true">⚙</span><strong>Manage</strong><p>Choose treatment, monitor operation, escalate and reassess.</p></div>
+</div><p class="governance-note">The four RMF functions are not stages that must occur only once or in this order. This site's risks, safeguards and classifications are illustrative adaptations.</p></details>
+<section class="field-section" id="risk-register" aria-labelledby="risk-register-title"><details class="risk-library-detail"><summary><span class="field-kicker">NINE ILLUSTRATIVE SCENARIOS</span><strong id="risk-register-title">Risk Scenario Library</strong><span>Reusable failure scenarios—not an organization’s assessed risk register.</span></summary><p>Use these examples to identify potentially relevant risks. Filter, investigate candidate safeguards and export the CSV as a starting point for a management-owned assessment. No likelihood, risk owner, effectiveness or acceptance has been established.</p><div id="sdlc-risk-register"></div></details>
+
+
+
+</section>
+
+<details class="risk-frame risk-framework-disclosure"><summary><strong>Risk assessment method and framework detail</strong><small>NIST alignment, criteria and supporting questions</small></summary><section class="field-section" id="risk-assessment-guide" aria-labelledby="risk-assessment-guide-title">
+<div class="field-kicker">Risk assessment guidance / NIST AI RMF–informed</div>
+<h2 id="risk-assessment-guide-title">From AI authority to a risk assessment</h2>
+<p>NIST AI RMF 1.0 organizes AI risk management into <strong>Govern, Map, Measure, and Manage</strong>. The four functions inform this practical method; they are not scoring bands, a prescribed control checklist, or a certification. The scenarios and RCM mappings below are field-guide adaptations, not official NIST risk statements or descriptions of implemented controls.</p>
+<ol class="field-steps">
+<li><b>Govern</b><span>Identify accountable owners, authority, policy boundaries and tolerance.</span></li>
+<li><b>Map</b><span>Document AI participation, intended use, criticality, affected systems, failure modes and affected parties.</span></li>
+<li><b>Measure</b><span>Validate classifications, negative cases, control evidence, gaps and uncertainty.</span></li>
+<li><b>Manage</b><span>Determine permissible authority, safeguards, escalation, monitoring and reassessment triggers.</span></li>
+</ol>
+<p><strong>Assessment sequence:</strong> Scope the operating model → select credible failure scenarios → identify independently enforced safeguards → validate evidence → record open questions → have management evaluate impact, likelihood, tolerance and response. Missing evidence means <strong>not assessed</strong>, not low risk. Risk rankings require a management-approved scale and context; this guide intentionally does not calculate them.</p>
+<p>Reference: <a href="https://airc.nist.gov/airmf-resources/airmf/" target="_blank" rel="noopener noreferrer">NIST AI RMF 1.0 ↗</a> and <a href="https://airc.nist.gov/airmf-resources/playbook/" target="_blank" rel="noopener noreferrer">NIST AI RMF Playbook ↗</a>.</p>
+</section></details>
+</section>
+<section class="risk-tab-panel" id="risk-tab-inventory" role="tabpanel" aria-labelledby="tab-inventory" hidden>
+<div class="risk-frame"><h2>AI inventory → data and crown jewels → risk ownership</h2>
+<p>Use a draft worksheet to record AI systems, accountable owners, use cases, information classification and critical-asset exposure; then track scenario-level risks and proposed treatment. Data classification identifies sensitivity of information; crown-jewel assessment identifies business assets whose compromise or disruption could have disproportionate consequences. These concepts must be assessed separately.</p>
+<p class="governance-note"><strong>Public demonstration boundary:</strong> These entries stay in page memory until you leave or refresh. Export locally for review. No database, delegated workflow, acceptance decision or risk sign-off exists here. Do not enter actual confidential business information.</p></div>
+<div id="risk-governance-workspace"></div>
+</section>
+<section class="risk-tab-panel" id="risk-tab-model" role="tabpanel" aria-labelledby="tab-model" hidden>
+<div id="shared-pipeline-context" data-perspective="risk" hidden class="shared-pipeline-context" aria-label="Shared seven-stage pipeline context"></div>
+<section class="operating-panel" id="operating-model-explorer" aria-labelledby="operating-model-title">
+<div class="field-kicker">Explore the risk · three example operating models</div>
+<h2 id="operating-model-title">How is AI changing the SDLC?</h2>
+<p class="operating-note">Choose an example to see what could fail, what safeguards matter, and what evidence to examine. These are overlapping illustrations—not mutually exclusive risk classes or assessments of your environment.</p>
+<div class="operating-examples" role="group" aria-label="Example AI operating models">
+<button type="button" class="operating-example" data-model="assist" aria-pressed="false"><span class="operating-example-kicker">01 / Advisory assistance</span><strong>AI assists development</strong><span>AI suggests code and review findings; humans decide what to incorporate and authorize.</span><span class="operating-example-action">Explore safeguards →</span></button>
+<button type="button" class="operating-example" data-model="approval" aria-pressed="false"><span class="operating-example-kicker">02 / Decision authority</span><strong>AI participates in approval</strong><span>AI review becomes a gate and may qualify selected changes for automated authorization.</span><span class="operating-example-action">Explore safeguards →</span></button>
+<button type="button" class="operating-example" data-model="autonomous" aria-pressed="false"><span class="operating-example-kicker">03 / Production authority</span><strong>AI operates autonomously</strong><span>AI can generate changes and initiate deployment or remediation.</span><span class="operating-example-action">Explore safeguards →</span></button>
+</div>
+<div class="operating-results" id="operating-model-results" aria-live="polite" aria-atomic="false" hidden>
+<p class="operating-note" id="operating-model-example-label"></p>
+<h3 id="operating-model-results-heading" tabindex="-1">What this means for risk and assurance</h3>
+<p id="operating-model-summary"></p>
+<div class="operating-takeaways" id="operating-model-takeaways"></div>
+<nav class="operating-next" aria-label="Next steps for this operating model">
+<a href="./engineering-blueprint.html#engineering-build-plan"><strong>Engineering &amp; Safeguards</strong><span>See what an illustrative AI approval pipeline needs to build and enforce</span></a>
+<a href="./independent-assurance.html#test-approval"><strong>Assurance</strong><span>See what evidence and tests support evaluation of the illustrative approval pipeline</span></a>
+</nav>
+<p class="operating-note">These linked pages currently focus on AI-assisted PR approval. Their engineering and assurance details do not fully cover every operating model shown above.</p>
+<details class="operating-evidence"><summary>Explore detailed safeguards, evidence and control references</summary>
+<div id="operating-model-findings"></div>
+<h3>Questions to verify</h3><ul id="operating-model-questions"></ul>
+</details>
+<p class="operating-note"><strong>Illustrative guidance, not authorization.</strong> Actual permissions, dependencies, system criticality and control operation must be verified. Management defines eligibility and tolerance. These control mappings remain illustrative pending full RCM reconciliation.</p>
+</div>
+<details id="operating-model-advanced" class="operating-advanced">
+<summary>Advanced: Customize AI authority and system criticality</summary>
+<p class="operating-note">Use this optional view for a mixed operating model or more precise permissions. Your selections replace the example, without changing any real system.</p>
+<form id="operating-model-form"><div class="operating-fields">
+<label for="develop">Develop<select id="develop" name="develop"><option value="human">Human-led / no AI execution</option><option value="advisory">AI advises or suggests code</option><option value="execution">AI can create or modify code, tests or configuration</option></select></label>
+<label for="review">Review<select id="review" name="review"><option value="human">Human review only</option><option value="advisory">AI review is advisory</option><option value="gating">AI review result is a required gate</option></select></label>
+<label for="approve">Approve<select id="approve" name="approve"><option value="human">Human authorization required</option><option value="delegated">AI output can qualify a change for automated authorization</option></select></label>
+<label for="deploy">Deploy<select id="deploy" name="deploy"><option value="deterministic">Human-approved or deterministic CI/CD release</option><option value="ai">AI can initiate or direct production release</option></select></label>
+<label for="monitor">Monitor / remediate<select id="monitor" name="monitor"><option value="conventional">Conventional monitoring or human-led response</option><option value="advisory">AI recommends investigation or response</option><option value="autonomous">AI can execute production remediation</option></select></label>
+<label for="governance">Governance authority<select id="governance" name="governance"><option value="unknown">Not assessed</option><option value="none">AI cannot propose or change governance settings</option><option value="advisory">AI suggests governance changes; humans authorize and apply them</option><option value="execute">AI executes independently approved governance changes</option><option value="self-authorize">AI can independently authorize or change governing rules</option></select></label>
+<label for="operating-model-context">Business/system criticality<select id="operating-model-context" name="context"><option value="unassessed">Not assessed</option><option value="routine">Routine / low-impact (user assumption)</option><option value="critical">Financially significant, security-sensitive or otherwise critical (user assumption)</option></select></label>
+</div><div class="operating-controls"><button type="submit">View custom model</button><button type="button" id="operating-model-reset">Clear selections</button></div></form>
+</details>
+</section>
+
+</section>
+<section class="risk-tab-panel" id="risk-tab-guidance" role="tabpanel" aria-labelledby="tab-guidance" hidden>
+<section class="field-section"><h2>Map participation and authority</h2><p>For each stage, document whether activity is human-led, AI-assisted, AI-executed, or conventional deterministic automation. Then identify effective permissions and independent enforcement. These categories are descriptive—not a Low/Medium/High risk scale.</p><div class="field-overflow"><table class="field-table"><thead><tr><th>SDLC activity</th><th>Question to answer</th><th>Authority to examine</th></tr></thead><tbody>
+<tr><td>Develop</td><td>Can AI alter code, tests, dependencies or configuration?</td><td>Execution; tool and repository permissions</td></tr>
+<tr><td>Review</td><td>Does AI recommend findings or determine whether a required check passes?</td><td>Decision influence; reviewer reliability</td></tr>
+<tr><td>Approve</td><td>Can AI output authorize merge without a human?</td><td>Delegated authorization; independent policy enforcement</td></tr>
+<tr><td>Deploy</td><td>Does AI choose or initiate a release, or does deterministic CI/CD execute an approved release?</td><td>Production execution and release decision</td></tr>
+<tr><td>Monitor / remediate</td><td>Does AI only identify issues, or may it change production state?</td><td>Advisory, remediation and containment permissions</td></tr>
+</tbody></table></div></section>
+<section class="field-section"><h2>Four authority dimensions</h2><div class="field-grid"><article class="field-card"><small>Execution</small><h3>What can it change?</h3><p>Source, tests, tools, configuration, and workflows.</p></article><article class="field-card"><small>Decision</small><h3>What can it determine?</h3><p>Review findings, eligibility, authorization.</p></article><article class="field-card"><small>Production</small><h3>What can it release?</h3><p>Deployments, rollbacks, autonomous remediation.</p></article><article class="field-card"><small>Governance</small><h3>Can it change the rules?</h3><p>Policies, thresholds, identities, prompts, models, enforcement.</p></article></div></section>
+<section class="field-section"><h2>From exposure to an enforceable policy</h2><ol class="field-steps"><li><b>1. Map</b><span>Activities and effective authority</span></li><li><b>2. Assess</b><span>Criticality, failure pathways and consequences</span></li><li><b>3. Challenge</b><span>Applicable safeguards and supporting evidence</span></li><li><b>4. Decide</b><span>Management tolerance and eligibility</span></li><li><b>5. Enforce</b><span>Permit, human review, block or suspend</span></li></ol><p>Do not infer a residual-risk rating from AI participation alone. Missing reliability or enforcement evidence results in an undetermined conclusion—not a favorable default.</p></section>
+<section class="field-section"><h2>Risk questions that change with authority</h2><div class="field-overflow"><table class="field-table"><thead><tr><th>Operating pattern</th><th>Key concern</th><th>Safeguard emphasis</th></tr></thead><tbody>
+<tr><td>AI develops; human approves</td><td>Defects, unsafe tool use and automation bias</td><td>Constrained execution, independent testing, meaningful review</td></tr>
+<tr><td>Human develops; AI authorizes</td><td>False approvals, missed impact, stale verdicts</td><td>Validated classification, protected eligibility, exact-revision enforcement</td></tr>
+<tr><td>AI develops, authorizes and deploys</td><td>Common-mode errors and cross-stage propagation</td><td>Independent enforcement, restricted production authority, containment and recovery</td></tr>
+</tbody></table></div><p>These are illustrative comparisons. None establishes inherent likelihood, effective controls, or residual risk in a real environment.</p></section>
+<section class="field-section"><h2>Translate risk tolerance into decisions</h2><p>Management owns the approved scope and boundaries; technical enforcement determines whether each condition holds. Keep these outcomes separate: <strong>eligible for conditional authorization</strong>, <strong>qualified human authorization required</strong>, <strong>blocked for failed mandatory conditions</strong>, and <strong>AI capability suspended when its control path is unreliable</strong>.</p><div class="field-actions"><a class="field-button" href="./engineering-blueprint.html">Explore engineering safeguards →</a><a class="field-secondary" href="./control-matrix.html">Review existing control objectives →</a></div></section>
+<section class="field-section"><h2>Independent engineering challenge</h2><p>For a deeper assessment of delegated AI approval authority, review thirteen engineering risks mapped to published OpenAI, Anthropic, Cursor, NIST and OWASP practices. These references support engineering challenge, not a new control requirement.</p><div class="field-actions"><a class="field-button" href="./engineering-challenge-reference.html#industry-challenge">Explore 13 risk-first engineering challenges →</a></div></section><section class="field-section"><h2>Supporting materials</h2><p><a href="./risk-controls.html">Risk & Safeguards reference →</a> · <a href="./independent-assurance.html">Assurance and evidence →</a> · <a href="https://airc.nist.gov/airmf-resources/airmf/" target="_blank" rel="noopener noreferrer">NIST AI RMF ↗</a> · <a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener noreferrer">NIST SSDF ↗</a></p><p>Published frameworks inform the questions; they do not endorse this field guide or prescribe its assessment outcomes.</p></section>
+
+</section>
+<footer class="field-note">Proposed qualitative risk method and fictional examples. No computed AI risk score, externally persisted inventory, management acceptance, automated production authorization, or control-effectiveness determination is provided.</footer></main><script src="./risk-governance-worksheet.js"></script><script src="./sdlc-risk-register.js"></script><script src="./risk-governance-ui.js"></script><script src="./risk-dashboard-tabs.js"></script><script src="./sdlc-risk-register-ui.js"></script><script src="./operating-model.js"></script><script src="./shared-pipeline-context.js?v=1"></script><script src="./shared-pipeline-nav.js?v=1"></script>
+<script src="./risk-sdlc-trace.js?v=1"></script>
+<script>
+(function(){'use strict';
+const R=window.SdlcRiskRegister,root=document.getElementById('risk-explorer');if(!R||!root)return;
+const extras={
+ 'RR-01':{source:'Policy, administrative privileges and approval credentials',exposure:'Unauthorized approval or protected merge',mitigation:'Independent rules and restricted approval identities',why:'A protected or materially significant change can proceed without the intended independent authorization.',decision:'Who can approve changes, modify authorization rules, and use privileged bypass routes?',monitor:'Authorization-policy changes, bypass events, unusual approval identities and unmatched PR-to-merge events.',assess:'Review effective permissions, control ownership and bypass paths; test whether an unauthorized identity can alter policy or authorize its own change.'},
+ 'RR-02':{source:'Untrusted classification inputs or incomplete dependencies',exposure:'Unsafe change enters an automated eligibility route',mitigation:'Deterministic exclusions and validated examples',why:'A high-impact change may enter a low-risk approval route even when downstream AI reviewers agree.',decision:'Which paths, dependencies and uncertainty levels must always require human authorization?',monitor:'False-low-risk cases, reviewer disagreement, changes to input mappings and eligibility overrides.',assess:'Assess labeled test coverage, input provenance, severity of false approvals and policy responses to incomplete dependencies.'},
+ 'RR-04':{source:'Release-path permissions and alternate deployment routes',exposure:'Unapproved artifact reaches production',mitigation:'Enforced release gates and artifact provenance',why:'Protected-merge checks are ineffective if production can be changed through an unrelated or privileged release route.',decision:'Which release and emergency paths are authorized, and who may bypass the normal process?',monitor:'Deployments not matched to approved revisions, emergency actions, manual promotions and provenance exceptions.',assess:'Map all release routes and compare independent deployment records with authorized change and artifact identities.'}
+};
+const id=t=>document.getElementById(t);
+function show(key){const r=R.risks.find(x=>x.id===key),x=extras[key];if(!r||!x)return;
+root.querySelectorAll('[data-featured-risk]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.featuredRisk===key)));
+for(const [target,value] of Object.entries({'risk-introduced':x.source,'risk-exposed':x.exposure,'risk-mitigated':x.mitigation,'risk-selected-id':r.id+' / ILLUSTRATIVE','risk-selected-title':r.title,'risk-selected-event':r.event,'risk-why':x.why,'risk-failure':r.failure,'risk-safeguard':r.safeguard,'risk-decision':x.decision,'risk-monitor':x.monitor,'risk-assess':x.assess,'risk-treatment-question':'Open decision: '+r.question}))id(target).textContent=value;
+if(window.RiskSdlcTrace)window.RiskSdlcTrace.render(key);
+}
+root.querySelectorAll('[data-featured-risk]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.featuredRisk)));
+const requestedRisk=new URLSearchParams(window.location.search).get('risk');
+show(['RR-01','RR-02','RR-04'].includes(requestedRisk)?requestedRisk:'RR-01');
+})();
+</script>
+<script src="./guided-investigation.js"></script><script>
+/* Expand collapsed source material when a linked subsection is the destination. */
+(function(){
+function reveal(){
+  var hash=window.location.hash;
+  if(!hash||hash.length<2)return;
+  var id;try{id=decodeURIComponent(hash.slice(1))}catch(_){return}
+  var target=document.getElementById(id);
+  if(!target)return;
+  var parent=target.closest('details.field-deep-dive');
+  if(parent&&!parent.open)parent.open=true;
+}
+window.addEventListener('hashchange',reveal);
+reveal();
+})();
+</script><script>(function(){function reveal(){const h=location.hash.slice(1);if(!h)return;const t=document.getElementById(h);const p=t&&t.closest('details.fg-supplementary-guide');if(p)p.open=true;}window.addEventListener('hashchange',reveal);if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',reveal,{once:true});else reveal();})();</script></body></html>

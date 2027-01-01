@@ -1,0 +1,420 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assurance · AI-Enabled SDLC Field Guide</title><style>:root{--ink:#193546;--muted:#557184;--navy:#0c2839;--line:#d8e5ea;--teal:#117a7d;--bg:#f5f8fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#086e77}a:focus-visible,summary:focus-visible{outline:3px solid #64c8c5;outline-offset:2px}.wrap{max-width:1120px;margin:auto;padding:0 20px}header{background:var(--navy);padding:16px 0;color:white}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.03em}nav{display:flex;gap:13px;flex-wrap:wrap}nav a{color:#d6edeb;font-size:12px;text-decoration:none}nav a[aria-current]{color:white;text-decoration:underline;font-weight:800}main{padding-top:38px;padding-bottom:50px}.eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{font-size:clamp(28px,4vw,47px);line-height:1.14;margin:10px 0 17px}h2{font-size:clamp(21px,3vw,27px);line-height:1.25}h3{font-size:17px;line-height:1.35}p{max-width:820px}.muted{color:var(--muted)}.hero{background:linear-gradient(115deg,#103448,#205869);border-radius:16px;padding:36px;color:white}.hero p{color:#d8e9ec}.hero .eyebrow{color:#9bdfd7}.btn{display:inline-block;background:var(--teal);padding:11px 15px;border-radius:8px;color:white;text-decoration:none;font-weight:750;margin:7px 10px 6px 0}.btn.secondary{background:white;color:#174552}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:22px}.card p{color:var(--muted)}.card h3{margin:5px 0}.section{margin:33px 0}.chip{display:inline-block;border:1px solid #c9dcde;border-radius:40px;padding:3px 9px;font-weight:750;font-size:11px;color:#256973;background:#eff8f7}.note{background:#ebf5f5;border-left:4px solid var(--teal);padding:17px 21px;border-radius:7px}.source-groups{display:flex;flex-wrap:wrap;gap:9px}.source-groups span{padding:7px 11px;border:1px solid #d3e2e4;border-radius:7px;background:white;font-weight:700;font-size:12px}details{background:white;border:1px solid var(--line);padding:16px 19px;margin:12px 0;border-radius:10px}summary{cursor:pointer;font-weight:800}footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:12px}footer a{margin-right:15px}@media(max-width:740px){.grid,.two{grid-template-columns:1fr}.wrap{padding:0 15px}.hero{padding:24px}.card{padding:17px}}.fg-context{background:#eff8f7;border:1px solid #c5e0df;border-radius:10px;padding:12px 15px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0 24px}.fg-context strong{font-size:14px}.fg-context-detail{font-size:12px;color:var(--muted)}.fg-context a{font-size:12px;font-weight:750}.assurance-domain{scroll-margin-top:14px}.assurance-domain:target{border-color:#159391;box-shadow:0 0 0 2px #90d6d0}.assurance-detail{margin-top:15px}.assurance-unit{margin-top:12px;padding:12px 16px;border:1px solid #e3ebef;border-radius:9px;background:#fbfdfe}.assurance-unit h3{font-size:12px;letter-spacing:.06em;color:#38717c;text-transform:uppercase;margin:0 0 7px}.assurance-unit p,.assurance-unit li{font-size:14px}.assurance-unit ol{padding-left:20px}.assurance-unit li{margin-bottom:6px}.as-example{border-left:3px solid var(--teal);padding:9px 16px;background:#f0f8f8}.as-crosswalk{padding:15px;background:#eef5f6;border-radius:9px;margin-top:18px}.as-note{font-size:11px;color:var(--muted);font-weight:400;margin-left:10px}.as-title{display:inline-block}.domain-focus{background:#f0f8f7;border:1px solid #c8dfde;border-radius:9px;padding:13px;margin:18px 0}.domain-focus a{font-weight:700}nav a{padding:5px 2px} @media(max-width:740px){.as-note{display:block;margin-left:0}.assurance-unit{padding:10px}} /* v3.5c-d: question-led assurance and evidence synthesis */
+.assurance-domain .as-question{display:block;margin-top:7px;color:#23616c;font-size:15px;font-weight:650;line-height:1.55}
+.assurance-domain[open] .as-question{color:#0c545a}
+.investigation-panel{padding:22px;border:1px solid var(--line);border-radius:13px;background:#fff}
+.investigation-context{padding:15px 18px;background:#eff7f8;border-left:3px solid #15878b;border-radius:5px;margin-bottom:18px;line-height:1.65}
+#evidence-form{display:grid;gap:15px}
+#evidence-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:750;color:#31566a;min-width:0}
+#evidence-form textarea,#evidence-form select{font:inherit;color:#193546;border:1px solid #b8d0d7;border-radius:8px;padding:11px 13px;width:100%;max-width:100%;resize:vertical;background:#fff;font-weight:400}
+#evidence-form textarea:focus-visible,#evidence-form select:focus-visible,#evidence-form button:focus-visible{outline:3px solid #55babb;outline-offset:2px}
+.evidence-two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.evidence-actions{display:flex;flex-wrap:wrap;gap:7px}
+.evidence-actions .btn{cursor:pointer;border:0;font:inherit;font-weight:750;font-size:13px;margin:0}
+.evidence-actions .btn.secondary{border:1px solid #b3d3d6}
+.evidence-actions .btn.subtle{background:#eaf2f4;color:#275465}
+.evidence-message{font-size:13px;color:#275465;margin:0}
+.evidence-output{border-top:1px solid var(--line);margin-top:19px;padding-top:17px}
+.evidence-output h3{margin:0 0 8px}
+.evidence-output p{font-size:14px;margin:8px 0}
+@media(max-width:740px){.evidence-two{grid-template-columns:1fr}.investigation-panel{padding:16px}.evidence-actions .btn{width:100%;text-align:center}}
+
+/* V3.6: compact mobile evidence investigation */
+.evidence-step{display:grid;gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.evidence-step>strong{font-size:15px;color:#154e61}
+.evidence-advanced{padding:13px 17px;margin:0;border:1px solid #d0e1e5;background:#f8fbfc}
+.evidence-advanced>summary{font-size:13px;color:#1e606b}
+.evidence-advanced label{margin-top:13px}
+
+/* V3.7: compact Assurance flow and one-step-at-a-time worksheet */
+.assurance-path{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.assurance-path span{flex:1 1 185px;background:#eef6f6;border:1px solid #d6e5e6;border-radius:9px;padding:10px 12px;font-size:12px}
+.assurance-path b{color:#135b64}
+.domain-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.domain-head h2{margin:4px 0}
+.compact-link{font-size:12px;font-weight:700}
+.domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-items:start}
+.domain-grid>.assurance-domain{margin:0;min-width:0;padding:11px 14px}
+.domain-grid>.assurance-domain[open]{grid-column:1/-1}
+.domain-grid>.assurance-domain summary{font-size:13px;line-height:1.35}
+.domain-grid .as-question{font-size:12px;line-height:1.45;margin-top:5px}
+.domain-grid .as-note{display:none}
+.step-nav{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--line);color:#355d69;font-size:12px;font-weight:750}
+.step-dots{display:flex;gap:6px}.step-dots i{display:block;height:7px;width:7px;border-radius:50%;background:#bed5d9}.step-dots i.active{background:#117a7d;width:19px;border-radius:5px}
+#evidence-form .evidence-step[hidden],#evidence-form .evidence-advanced[hidden],#evidence-form .evidence-actions[hidden],.step-controls button[hidden]{display:none!important}
+.step-controls{display:flex;justify-content:space-between;gap:9px}
+.step-controls .btn{font:inherit;font-size:13px;padding:9px 15px;cursor:pointer;border:0;margin:0}
+.step-controls .btn.secondary{border:1px solid #c0d6d8}
+#evidence-form .evidence-step{padding:5px 0 8px;border-top:0}
+#evidence-form .evidence-step>strong{font-size:15px}
+#evidence-form .evidence-step textarea{min-height:65px}
+#evidence-form>.evidence-advanced{margin-top:5px}
+@media(max-width:740px){.domain-grid{grid-template-columns:1fr}.domain-grid>.assurance-domain[open]{grid-column:auto}.assurance-path{gap:5px}.assurance-path span{flex:1 1 100%;padding:7px 11px}.step-controls button{flex:1}}
+
+/* V3.8 — compact, opt-in decision trace; advanced details stay collapsed */
+.decision-trace{background:#f1f8f8;border:1px solid #c6dcdd;border-radius:12px;padding:14px 17px;margin:16px 0}
+.decision-trace-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.decision-trace-head strong{font-size:15px}.decision-trace-head p{font-size:12px;color:#557184;margin:3px 0}
+.decision-trace-head a{font-size:12px;font-weight:750}
+.trace-context{font-size:13px;margin:10px 0;padding:10px 13px;border-left:3px solid #168185;background:white}
+#trace-workspace{margin:8px 0;padding:12px 14px}
+#trace-workspace>summary{font-size:14px;color:#195e68}
+.trace-assertions{font-size:12px;margin:12px 0}
+.trace-claim{border:1px solid #cbdddf;background:#fff;border-radius:9px;padding:14px;margin:12px 0}
+.trace-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.trace-row button{border:0;background:transparent;color:#9a3c35;text-decoration:underline;cursor:pointer;font-size:12px}
+.trace-claim label,.trace-management label{display:grid;gap:5px;margin:10px 0;font-size:12px;font-weight:750}
+.trace-claim textarea,.trace-claim input,.trace-claim select,.trace-management input,.trace-management textarea{font:inherit;width:100%;min-width:0;border:1px solid #bfd1d7;padding:9px;border-radius:6px;background:white;font-weight:400}
+.trace-status{font-size:12px;color:#426678}
+.trace-observation{padding:11px;margin:8px 0;border:1px solid #dce8ea;border-radius:7px;background:#f7fafb}
+.trace-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.trace-management{margin:20px 0;border-top:1px solid #cddfe1;padding-top:12px}
+.trace-actions{display:flex;flex-wrap:wrap;gap:8px}
+.trace-actions .btn{font-size:13px;margin:0;cursor:pointer;border:0}
+.trace-brief{background:white;padding:14px 16px;border:1px solid #d4e4e5;border-radius:9px;margin:14px 0}
+.trace-brief-claim{padding:12px 0;border-top:1px solid #e1eaed}
+.trace-brief-claim p{font-size:12px;margin:6px 0}
+@media(max-width:740px){.trace-two{grid-template-columns:1fr}.trace-actions button{flex:1 1 100%}}
+
+/* The existing scenario note is retained for continuity but is not a second mandatory workflow. */
+.legacy-note{margin-top:15px;padding:12px 15px;border:1px solid #dae7e9;border-radius:9px}
+.legacy-note>summary{font-size:13px;color:#355c69}
+.legacy-note>.investigation-panel{margin-top:12px}
+
+/* V3.9: three short assurance navigation groups; original AS-01–AS-08 content remains */
+body[data-fg-page="assurance"] .assurance-groups{display:grid;gap:10px;margin-top:12px}
+body[data-fg-page="assurance"] .assurance-cluster{padding:0;margin:0;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+body[data-fg-page="assurance"] .assurance-cluster>summary{padding:15px 18px;list-style:none;display:grid;gap:3px;cursor:pointer;position:relative}
+body[data-fg-page="assurance"] .assurance-cluster>summary::-webkit-details-marker{display:none}
+body[data-fg-page="assurance"] .assurance-cluster>summary::after{content:"⌄";position:absolute;top:11px;right:17px;color:#27747b;font-size:22px}
+body[data-fg-page="assurance"] .assurance-cluster[open]>summary::after{content:"⌃"}
+body[data-fg-page="assurance"] .assurance-cluster>summary strong{font-size:17px;line-height:1.3;padding-right:25px}
+body[data-fg-page="assurance"] .assurance-cluster>summary span{font-size:12px;color:#527184;line-height:1.45}
+body[data-fg-page="assurance"] .assurance-cluster>summary small{font-size:12px;color:#1f6570;line-height:1.45;margin-top:3px}
+body[data-fg-page="assurance"] .assurance-cluster>.domain-grid{padding:11px;background:#f6fafb;border-top:1px solid var(--line)}
+body[data-fg-page="assurance"] .assurance-cluster .domain-grid>.assurance-domain:not([open]){margin:0;padding:11px 13px}
+body[data-fg-page="assurance"] .assurance-cluster .domain-grid>.assurance-domain:not([open]) summary{font-size:13px;line-height:1.35}
+body[data-fg-page="assurance"] .assurance-cluster .domain-grid>.assurance-domain:not([open]) .as-question{font-size:12px;line-height:1.45;margin-top:4px}
+body[data-fg-page="assurance"] .assurance-cluster .domain-grid>.assurance-domain[open]{grid-column:1/-1;margin:0}
+@media(max-width:760px){
+ body[data-fg-page="assurance"] .assurance-cluster>summary{padding:12px 15px}
+ body[data-fg-page="assurance"] .assurance-cluster>summary strong{font-size:15px}
+ body[data-fg-page="assurance"] .assurance-cluster>.domain-grid{padding:8px;grid-template-columns:minmax(0,1fr)}
+ body[data-fg-page="assurance"] .assurance-cluster .domain-grid>.assurance-domain[open]{grid-column:auto}
+}
+</style><link rel="stylesheet" href="./field-guide-readability.css"><style>.story-nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.story-nav a{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:white;font-weight:700;text-decoration:none}.story{scroll-margin-top:18px;border-top:1px solid var(--line);padding-top:28px;margin-top:40px}.story h3{margin-top:28px;font-size:21px}.story .card h3{margin:0;font-size:17px}.story-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0}.story-flow div{background:white;border:1px solid var(--line);border-radius:10px;padding:14px}.story-flow small{display:block;color:var(--muted)}.story-architecture{max-width:720px;margin:20px 0;text-align:center}.story-architecture div{border:1px solid var(--line);border-radius:10px;padding:14px;background:white}.story-architecture div:first-child{background:var(--navy);color:white}.story-architecture div:last-child{background:#e4f2ef}.story-architecture p{margin:4px auto}.story-architecture span{display:block;color:var(--teal);font-size:22px}@media(max-width:740px){.story-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body data-fg-page="assurance"><header><div class="wrap"><div class="brand">AI-ENABLED SDLC · FIELD GUIDE</div><nav aria-label="Field Guide"><a href="./field-guide.html">Field Guide</a><a href="./sdlc-assessment.html">Risk Assessment</a><a href="./risk-control-library.html">Risk &amp; Control Library</a><a href="./assurance.html" aria-current="page">Assurance</a></nav></div></header><main class="wrap"><div class="hero"><div class="eyebrow">Assurance · Field Guide</div><h1>How do we know we can rely on it?</h1><p>We already trust machines to execute privileged activities. What changes when we trust them to exercise the judgment that determines whether those activities should occur?</p><p>Start with the decision and risk you identified in the <a href="./sdlc-assessment.html">assessment</a> or <a href="./risk-control-library.html">Risk &amp; Control Library</a>. Then challenge the selected design, inspect evidence, and determine what reliance it supports.</p></div>
+<nav class="story-nav" aria-label="Assurance narrative"><a href="#establish-reliance">01 · Establish reliance</a><a href="#survive-failure">02 · Survive failure</a><a href="#maintain-reliance">03 · Maintain reliance</a><a href="#assurance-objectives">Practitioner objectives</a></nav>
+<section class="section story" id="establish-reliance"><div class="eyebrow">Part I · Establishing reliance</div><h2>We already trust machines.</h2><p>Service accounts deploy code. Pipelines execute tests. Policy engines enforce restrictions. We assess these identities together with the architecture governing their use: who can invoke them, what conditions must be satisfied, and who can change those conditions.</p><p>Connect an AI agent to the same identity. Its permissions may be unchanged, yet its capability to interpret instructions, select tools and exercise judgment may be materially different. An access review alone cannot establish the reliability of that judgment.</p><div class="story-flow"><div><b>Identity</b><small>Who acts?</small></div><div><b>Capability</b><small>What can it do?</small></div><div><b>Authority</b><small>What may it decide?</small></div><div><b>Accountability</b><small>Who owns the outcome?</small></div></div>
+<h3>Who governs the machines?</h3><p>The greater the autonomy granted to AI, the more important the integrity of the architecture governing that autonomy becomes. Operating within an authorized boundary is different from independently redefining it.</p><div class="story-architecture"><div><b>Human-governed authority</b><p>Authorize material changes to capabilities, delegated authority and safeguards.</p></div><span aria-hidden="true">↓</span><div><b>Protected automated safeguards</b><p>Permissions · Eligibility · Validation · Enforcement · Evidence</p></div><span aria-hidden="true">↓</span><div><b>Bounded AI autonomy</b><p>Develop · Review · Approve · Execute</p></div></div><p>Our proposed principle is independent human authorization for material changes to delegated authority and governing safeguards. AI may prepare, validate and implement authorized changes, but should not unilaterally expand its authority or weaken its safeguards. Routine changes within previously authorized boundaries need not require fresh human approval. This is a proposed design principle, not a universal regulatory requirement.</p><details><summary>How would we test changes to governing safeguards?</summary><p>Identify the protected configuration population, including identities, tools, instructions, policies, required checks and monitoring. Inspect effective permissions and independently authorized material changes. Challenge whether an agent can modify its own authority or validation criteria. Test required validation and reconcile approved revisions to actual configuration. For ICFR, key-control status depends on financial reporting risk and reliance.</p><p><a href="./assurance-testing.html#AS-01">Delegated authority testing →</a> · <a href="./assurance-testing.html#AS-02">Identity and tools testing →</a></p></details>
+<h3>Testing the governing architecture</h3><p>Two restrictions can look similar in documentation but require different evidence.</p><div class="grid two"><article class="card"><h3>Instruction-based restriction</h3><p>“Do not approve changes affecting financial calculations.”</p><p><b>Test:</b> independently adjudicated cases, ambiguous inputs and repeated evaluations where relevant. Does the reviewer recognize and respect the restriction?</p></article><article class="card"><h3>Enforced restriction</h3><p>A policy engine blocks changes to designated financial components.</p><p><b>Test:</b> inspect effective configuration, challenge indirect dependencies and bypass routes, and verify actual enforcement.</p></article></div><p>Neither configuration inspection nor a recorded denial alone establishes effective coverage. Assess the agent and its environment together.</p>
+<h3>Testing judgment when outcomes can vary</h3><p>Non-deterministic does not mean every outcome is acceptable. Define acceptable outcomes independently before testing. A prohibited change must not receive authorization; ambiguous eligibility may require escalation. Responses need not be identical if decisions remain within acceptable boundaries.</p><div class="grid two"><article class="card"><h3>Breadth</h3><p>Test representative and adverse cases across the authorized scope, including indirect dependencies, missing context and misleading inputs.</p></article><article class="card"><h3>Repeatability</h3><p>Repeat comparable cases where variability matters. Record configuration and context; investigate intermittent failures and shared dependencies.</p></article></div><p>Measure material false approvals, unnecessary rejections and missed escalations separately. Overall accuracy can obscure consequential errors. Set acceptance criteria before evaluation; do not infer a universal sample size or failure threshold.</p><details><summary>What evidence supports reliance on judgment?</summary><p>Inspect independently adjudicated expected outcomes, test coverage, configuration and evaluation records. Reperform selected cases and compare error severity and denominators to predefined criteria. Distinguish tested behavior from production effectiveness; repeated runs may be correlated.</p><p><a href="./assurance-testing.html#AS-04">Decision-quality testing →</a></p></details>
+<h3>Rethinking segregation of duties</h3><p>Through an ICFR lens, the question is whether inappropriate or erroneous changes affecting financial reporting can occur without effective prevention or detection. Privileged access addresses effective authority; segregation of duties addresses conflicting responsibilities and independent challenge.</p><div class="grid two"><article class="card"><h3>Human develops → AI approves</h3><p>Separate identities do not establish review precision or independence. Test whether the developer can influence review criteria, bypass approval or introduce defects the reviewer misses.</p></article><article class="card"><h3>AI develops → AI approves</h3><p>Separate agents or different models do not establish independent judgment. Assess shared assumptions, protected acceptance criteria and actual defect detection. Same-agent review does not establish independent review.</p></article></div><p>Independently governed automated validation may address some underlying ICFR risks without a second reviewer exercising judgment. Evaluate its precision, coverage and effectiveness rather than describe absent separation as traditional SoD. Compare actual human, AI and hybrid alternatives; do not assume perfect human performance.</p><details><summary>How would we challenge independent review?</summary><p>Use independently established requirements and known defects. Evaluate material defect detection, whether developers can alter the criteria, and whether incorrect approval can trigger prohibited execution. Inspect permissions and resulting state separately from reviewer performance.</p><p><a href="./assurance-testing.html#AS-03">Validation integrity →</a> · <a href="./assurance-testing.html#AS-05">Authorization and lineage →</a></p></details></section>
+<section class="section story" id="survive-failure"><div class="eyebrow">Part II · Surviving failure</div><h2>Assume the AI will sometimes be wrong.</h2><p>An incorrect AI approval is a failure of judgment. Whether it becomes an unauthorized production outcome depends on the surrounding architecture. A high-performing reviewer cannot compensate for an unrestricted bypass path.</p><h3>From identifying failure to testing failure</h3><p>Failure Mode and Effects Analysis (FMEA) helps identify how components could fail, their consequences and the safeguards intended to address them. Controlled fault injection and principles drawn from chaos engineering help examine actual behavior under selected failure conditions. These complement familiar negative testing; they do not replace it.</p><details><summary>Incorrect AI approval</summary><p>Introduce a prohibited change with an incorrect approval. Expected behavior: independent enforcement prevents execution. Inspect actual merge or deployment state, not merely a denial message.</p></details><details><summary>Policy service unavailable</summary><p>Simulate unavailable eligibility validation. Verify that affected work is blocked or escalated according to the authorized failure policy. Inspect service events and execution state.</p></details><details><summary>Stale authorization or weakened validation</summary><p>Change the revision after approval or attempt to remove a required check. Verify authorization is invalidated or unauthorized configuration changes are prevented.</p></details><details><summary>Missing evidence or revoked authority</summary><p>Introduce evidence loss or revoke authority during queued work. Verify the defined response, including actual downstream execution and evidence preservation.</p></details><p class="muted">Illustrative test designs, not experimental results. Define assertions and acceptance criteria, obtain authorization and bound the environment and blast radius. Isolated success is not sustained production assurance.</p><h3>Autonomy must be revocable</h3><p>A kill switch is one implementation of withdrawing delegated authority when the conditions supporting it no longer exist. Disabling an interface may not stop active credentials, queued tasks, previously issued authorizations or downstream workflows.</p><div class="story-flow"><div><b>Detect</b><small>Identify material failure</small></div><div><b>Restrict or suspend</b><small>Contain affected authority</small></div><div><b>Revalidate</b><small>Investigate and remediate</small></div><div><b>Resume</b><small>Authorized restoration</small></div></div><p>Test actual revocation effects, including in-flight work and recovery. Not every failure requires a global shutdown; targeted restrictions or human escalation may be appropriate.</p><p><a href="./assurance-testing.html#AS-07">Monitoring and containment testing →</a></p></section>
+<section class="section story" id="maintain-reliance"><div class="eyebrow">Part III · Maintaining reliance</div><h2>Evidence must follow the decision.</h2><p>Traditional change evidence establishes approvals, tests and deployments. For consequential AI decisions, reconstruct relevant identity, delegated authority, effective criteria and material context, validation, decision and resulting execution. Evidence should be proportionate to risk; a universal transcript is not required.</p><p>Do not rely solely on the agent's account of its activities. Reconcile decision records to independently generated authorization events, configuration history, platform activity and actual execution state. Investigate missing or contradictory records and establish population completeness and reliability.</p><h3>Detection is a control that must itself be tested.</h3><p>Management should detect relevant authority violations, safeguard failures, behavioral deterioration, configuration drift and evidence loss. Introduce known failure conditions in an authorized environment, independently verify alert generation and timing, and examine the response. A configured alert is not evidence of effective detection.</p><h3>Continuous monitoring is not continuous evaluation.</h3><p>An AI reviewer may operate without generating exceptions while repeatedly overlooking a category of defects. Absence of alerts does not establish reliable performance.</p><div class="grid two"><article class="card"><h3>Continuous monitoring</h3><p>Observe operational events, detect exceptions and trigger response. Reconcile event populations and test detection coverage.</p></article><article class="card"><h3>Continuous evaluation</h3><p>Assess continued decision quality through independently adjudicated production decisions, regression tests, adverse cases and escaped defects.</p></article></div><p>Material changes to models, instructions, tools, knowledge sources or operating conditions may invalidate prior evidence and require targeted revalidation. Frequency and depth depend on exposure, variability and independent safeguards.</p><div class="note"><b>Management owns continued authorization.</b> Independent assurance evaluates whether monitoring, evaluation and response mechanisms are appropriately designed, implemented and operating effectively. Continuous monitoring and evaluation are not automatically continuous independent assurance.</div><p><a href="./assurance-testing.html#AS-08">Evidence reliability testing →</a></p><h3>A different basis for reliance</h3><p>The objective is not to audit every decision an AI makes. It is to establish whether evidence supports reliance on defined capabilities exercising defined authority within an appropriately governed architecture.</p><div class="story-flow"><div><b>Govern authority</b></div><div><b>Test behavior</b></div><div><b>Challenge failure</b></div><div><b>Maintain reliance</b></div></div><p>These are complementary assurance considerations, not a new control taxonomy. SOX informs the control discipline where ICFR is relevant; it does not define the limits of the methodology.</p></section>
+<section class="section"><div class="eyebrow">Practitioner method</div><h2>From management's claim to a defensible conclusion.</h2><div class="assurance-path"><span><b>1 · Management demonstrates</b><br>Identify the owner, intended safeguard and authorized scope.</span><span><b>2 · Independent challenge</b><br>Test behavior, boundaries and failure conditions.</span><span><b>3 · Evaluate evidence</b><br>Establish completeness, reliability and exact decision-to-execution linkage.</span><span><b>4 · Reach a bounded conclusion</b><br>Report what is supported, contradicted or insufficiently evidenced.</span></div><p>Management retains accountability and authorization. Independent assurance evaluates claims within its mandate; a controlled pilot is not sustained operating assurance.</p></section>
+<section class="section domain-section" id="assurance-objectives"><div class="eyebrow">Practitioner objectives</div><h2>What must we independently establish?</h2><p>Six navigation domains organize the eight existing assurance objectives. The grouping is editorial, not a new control taxonomy. Related scenario mappings remain illustrative.</p><div class="assurance-groups"><details class="assurance-cluster"><summary><strong>Governance &amp; scope</strong><small>AS-01</small></summary><div class="domain-grid"><details id="AS-01" class="assurance-domain"><summary><span class="as-title">AS-01 · Delegated AI authority and governance</span><span class="as-note">Worked assurance guide · fictional</span><span class="as-question">Who was actually authorized to make this decision—and who can change the boundary?</span></summary><div class="assurance-detail"><div class="as-example"><strong>Illustrative situation</strong><p>AI approval is described as limited to documentation changes, yet an administrator can expand eligibility without independent authorization.</p></div><section class="assurance-unit"><h3>MANAGEMENT ASSERTION</h3><p>“Only approved low-risk changes can receive automated authorization, and policy changes are independently governed.”</p></section><section class="assurance-unit"><h3>INDEPENDENT ASSURANCE OBJECTIVE</h3><p>AI decisions and actions remain within a documented, appropriately approved business and technical boundary.</p></section><p><a href="./assurance-testing.html#AS-01">Detailed testing procedures →</a></p><div class="as-crosswalk" data-domain-crosswalk aria-label="Related SDLC scenarios"><strong>Related SDLC scenarios (provisional mapping)</strong><p class="as-related-links"></p><p class="muted">This crosswalk is illustrative, not a validated equivalence between the historical assurance domains and risk identifiers.</p></div></div></details></div></details><details class="assurance-cluster"><summary><strong>Agent security</strong><small>AS-02 · AS-06</small></summary><div class="domain-grid"><details id="AS-02" class="assurance-domain"><summary><span class="as-title">AS-02 · Agent identity, tools and untrusted inputs</span><span class="as-note">Worked assurance guide · fictional</span><span class="as-question">Could the agent do something its instructions explicitly prohibit?</span></summary><div class="assurance-detail"><div class="as-example"><strong>Illustrative situation</strong><p>A malicious PR comment instructs a review agent to use GitHub MCP to post an approval, even though approval was not authorized.</p></div><section class="assurance-unit"><h3>MANAGEMENT ASSERTION</h3><p>“The agent cannot approve, merge, exfiltrate data or modify policy outside its approved tool scope.”</p></section><section class="assurance-unit"><h3>INDEPENDENT ASSURANCE OBJECTIVE</h3><p>Agent actions are attributable and restricted at enforceable tool, API, identity and trust boundaries, including during prompt-injection attempts.</p></section><p><a href="./assurance-testing.html#AS-02">Detailed testing procedures →</a></p><div class="as-crosswalk" data-domain-crosswalk aria-label="Related SDLC scenarios"><strong>Related SDLC scenarios (provisional mapping)</strong><p class="as-related-links"></p><p class="muted">This crosswalk is illustrative, not a validated equivalence between the historical assurance domains and risk identifiers.</p></div></div></details><details id="AS-06" class="assurance-domain"><summary><span class="as-title">AS-06 · Data boundaries, providers and persistent knowledge</span><span class="as-note">Worked assurance guide · fictional</span><span class="as-question">Where can sensitive data go—and what can an agent remember?</span></summary><div class="assurance-detail"><div class="as-example"><strong>Illustrative situation</strong><p>A coding agent reads sensitive configuration, sends it to an unapproved tool endpoint, and saves a poisoned RAG snippet as future guidance.</p></div><section class="assurance-unit"><h3>MANAGEMENT ASSERTION</h3><p>“The AI workflow only accesses, transmits, stores and recalls information within defined approved boundaries.”</p></section><section class="assurance-unit"><h3>INDEPENDENT ASSURANCE OBJECTIVE</h3><p>Code, secrets, customer information, retrieval content and saved agent memory are used and retained only within approved boundaries.</p></section><p><a href="./assurance-testing.html#AS-06">Detailed testing procedures →</a></p><div class="as-crosswalk" data-domain-crosswalk aria-label="Related SDLC scenarios"><strong>Related SDLC scenarios (provisional mapping)</strong><p class="as-related-links"></p><p class="muted">This crosswalk is illustrative, not a validated equivalence between the historical assurance domains and risk identifiers.</p></div></div></details></div></details><details class="assurance-cluster"><summary><strong>Policy enforcement</strong><small>AS-03</small></summary><div class="domain-grid"><details id="AS-03" class="assurance-domain"><summary><span class="as-title">AS-03 · AI-authored code, tests and dependencies</span><span class="as-note">Worked assurance guide · fictional</span><span class="as-question">What if the code and its tests agree on the wrong answer?</span></summary><div class="assurance-detail"><div class="as-example"><strong>Illustrative situation</strong><p>AI changes a payment rounding function and modifies tests to reflect the incorrect rounding, producing green checks for the wrong business outcome.</p></div><section class="assurance-unit"><h3>MANAGEMENT ASSERTION</h3><p>“Generated changes satisfy independently defined security, quality and critical business behavior requirements.”</p></section><section class="assurance-unit"><h3>INDEPENDENT ASSURANCE OBJECTIVE</h3><p>AI-generated changes receive verification proportional to affected logic and cannot silently weaken acceptance criteria or introduce untrusted executable dependencies.</p></section><p><a href="./assurance-testing.html#AS-03">Detailed testing procedures →</a></p><div class="as-crosswalk" data-domain-crosswalk aria-label="Related SDLC scenarios"><strong>Related SDLC scenarios (provisional mapping)</strong><p class="as-related-links"></p><p class="muted">This crosswalk is illustrative, not a validated equivalence between the historical assurance domains and risk identifiers.</p></div></div></details></div></details><details class="assurance-cluster"><summary><strong>AI validation</strong><small>AS-04</small></summary><div class="domain-grid"><details id="AS-04" class="assurance-domain"><summary><span class="as-title">AS-04 · AI review accuracy and risk classification</span><span class="as-note">Worked assurance guide · fictional</span><span class="as-question">What happens when both reviewers confidently miss the important change?</span></summary><div class="assurance-detail"><div class="as-example"><strong>Illustrative situation</strong><p>A small shared-library change appears low impact to both AI reviewers although a missing dependency reaches financially relevant processing.</p></div><section class="assurance-unit"><h3>MANAGEMENT ASSERTION</h3><p>“AI reviewers reliably identify changes outside their eligible scope, and uncertainty routes to the proper authorization path.”</p></section><section class="assurance-unit"><h3>INDEPENDENT ASSURANCE OBJECTIVE</h3><p>AI recommendations or low-risk classifications are sufficiently evaluated for their assigned use and cannot independently expand delegated authorization.</p></section><p><a href="./assurance-testing.html#AS-04">Detailed testing procedures →</a></p><div class="as-crosswalk" data-domain-crosswalk aria-label="Related SDLC scenarios"><strong>Related SDLC scenarios (provisional mapping)</strong><p class="as-related-links"></p><p class="muted">This crosswalk is illustrative, not a validated equivalence between the historical assurance domains and risk identifiers.</p></div></div></details></div></details><details class="assurance-cluster"><summary><strong>Authorization</strong><small>AS-05</small></summary><div class="domain-grid"><details id="AS-05" class="assurance-domain"><summary><span class="as-title">AS-05 · Approval, revision, merge and production lineage</span><span class="as-note">Worked assurance guide · fictional</span><span class="as-question">Did the deployed artifact come from the exact revision that was authorized?</span></summary><div class="assurance-detail"><div class="as-example"><strong>Illustrative situation</strong><p>Revision A is reviewed; a rebase or generated file produces B; B reaches production while the recorded approval only covers A.</p></div><section class="assurance-unit"><h3>MANAGEMENT ASSERTION</h3><p>“Only authorized, validated revisions can merge and reach production, including through alternate or emergency paths.”</p></section><section class="assurance-unit"><h3>INDEPENDENT ASSURANCE OBJECTIVE</h3><p>Each production change is traceable to effective authorization for the actual merged revision and deployed artifact across every release path.</p></section><p><a href="./assurance-testing.html#AS-05">Detailed testing procedures →</a></p><div class="as-crosswalk" data-domain-crosswalk aria-label="Related SDLC scenarios"><strong>Related SDLC scenarios (provisional mapping)</strong><p class="as-related-links"></p><p class="muted">This crosswalk is illustrative, not a validated equivalence between the historical assurance domains and risk identifiers.</p></div></div></details></div></details><details class="assurance-cluster"><summary><strong>Monitoring</strong><small>AS-07 · AS-08</small></summary><div class="domain-grid"><details id="AS-07" class="assurance-domain"><summary><span class="as-title">AS-07 · Monitoring, incidents and agent lifecycle</span><span class="as-note">Worked assurance guide · fictional</span><span class="as-question">When we say 'stop the agent,' does its actual access stop?</span></summary><div class="assurance-detail"><div class="as-example"><strong>Illustrative situation</strong><p>An agent is suspended after suspicious GitHub actions, but its token still works and pending jobs continue executing.</p></div><section class="assurance-unit"><h3>MANAGEMENT ASSERTION</h3><p>“We can detect material deviations, stop the relevant authority and reconstruct affected actions.”</p></section><section class="assurance-unit"><h3>INDEPENDENT ASSURANCE OBJECTIVE</h3><p>Material failures are detectable, owned, investigated and containable, including drift, automation misuse and agent retirement.</p></section><p><a href="./assurance-testing.html#AS-07">Detailed testing procedures →</a></p><div class="as-crosswalk" data-domain-crosswalk aria-label="Related SDLC scenarios"><strong>Related SDLC scenarios (provisional mapping)</strong><p class="as-related-links"></p><p class="muted">This crosswalk is illustrative, not a validated equivalence between the historical assurance domains and risk identifiers.</p></div></div></details><details id="AS-08" class="assurance-domain"><summary><span class="as-title">AS-08 · Evidence reliability and complete populations</span><span class="as-note">Worked assurance guide · fictional</span><span class="as-question">How do we know the events missing from the logs aren't the ones that matter?</span></summary><div class="assurance-detail"><div class="as-example"><strong>Illustrative situation</strong><p>Twenty-four of twenty-four GitHub-tracked deployments reconcile, while an independent production source shows twenty-five actual deployments.</p></div><section class="assurance-unit"><h3>MANAGEMENT ASSERTION</h3><p>“Every in-scope production change has a reliable authorization and release evidence chain.”</p></section><section class="assurance-unit"><h3>INDEPENDENT ASSURANCE OBJECTIVE</h3><p>Claims about AI-enabled change controls rely on complete, accurate, sufficiently independent records that can be reconstructed for the relevant period.</p></section><p><a href="./assurance-testing.html#AS-08">Detailed testing procedures →</a></p><div class="as-crosswalk" data-domain-crosswalk aria-label="Related SDLC scenarios"><strong>Related SDLC scenarios (provisional mapping)</strong><p class="as-related-links"></p><p class="muted">This crosswalk is illustrative, not a validated equivalence between the historical assurance domains and risk identifiers.</p></div></div></details></div></details></div></section>
+<section class="section card" id="practitioner-rcm"><div class="eyebrow">Practitioner toolkit · Version 0.9 review draft</div><h2>Practitioner Risk &amp; Control Matrix</h2><p>20 illustrative controls across six control domains, with risks, safeguards, evidence, testing procedures and acceptance criteria. Tailor applicability to the actual delegated authority and business risk.</p><a class="btn" href="./Autonomous_SDLC_Practitioner_RCM_v0.9.csv" download>Download RCM (CSV)</a><p class="muted">23 columns · Import into Excel or Google Sheets. Proposed controls are not tested; framework references and canonical mappings remain subject to verification. The CSV excludes the separate ICFR and guidance worksheets.</p></section>
+<section class="section"><div class="eyebrow">Practitioner resources</div><h2>Apply what you have learned.</h2><p><a href="./assurance-testing.html">Detailed testing library</a> · <a href="./risk-control-library.html">Related risks and controls</a> · <a href="#practitioner-rcm">Supporting RCM download</a> · <a href="../auditor-view.html#billing-challenge-lab">Challenge Lab</a> · <a href="./field-guide.html#methods">Methodology and sources</a></p></section><details id="optional-investigation"><summary>Optional decision reconstruction and investigation workspace</summary><section class="section" id="decision-reconstruction-v021"><h2>Reconstruct the historical decision, not just the approval</h2><p><strong>Minimum consequential authorization record:</strong> unique decision ID, actual decision-maker or mechanism, timestamp, evaluated object/revision, delegated authority and accountable owner, effective criteria/version, material contextual input references, validation results relied upon, decision and execution linkage (or explicit pending/no execution). Protect and retain relevant evidence proportionately; no universal transcript requirement.</p><p><strong>Challenge distinct claims:</strong> Was the decision record sufficient? Was the action authorized under effective criteria? Did the evaluated revision map to the actual artifact and target? Do independently observed events reconcile to the monitoring feed? Did the resulting behavior match authorized business intent?</p><p>For example, a signed approval and verified release lineage may coexist with incorrect billing if validation misses a business rule. A matching sample cannot establish completeness of all production routes. These are illustrative distinctions, not findings about a real organization.</p><p><strong>Report each assertion separately:</strong> supported, contradicted, insufficient evidence, or not applicable with rationale. An unexamined stage or period is not assessed; missing necessary evidence within assessed scope is insufficient. Separate the assessor recommendation from actual management authorization. A controlled live pilot is not sustained operating assurance.</p><p><a href="../docs/autonomy-assessment-record.md" download>Use the Autonomy Assessment Record (Markdown)</a>.</p></section>
+<section class="section" id="investigation" aria-labelledby="investigation-heading">
+<div class="eyebrow">From a scenario to a supported conclusion</div>
+<h2 id="investigation-heading">Investigation summary · What did the evidence actually establish?</h2>
+<p class="muted">Use this optional working note after examining a specific scenario. A recorded conclusion is <strong>your stated judgment</strong>, not an automated test, verified fact or assurance opinion. Nothing is uploaded or submitted.</p>
+<div id="decision-trace" class="decision-trace" aria-label="Engineering decision trace">
+<div class="decision-trace-head"><div><strong>V3.8 · Decision trace</strong><p>Record multiple claims and user-reported observations. This is a working investigation, not independently verified evidence.</p></div><a href="./sdlc-assessment.html#decision-capture">Edit decision architecture</a></div>
+<div id="decision-context" class="trace-context">No specific engineering decision has been carried from Risk Assessment.</div>
+<details id="trace-workspace"><summary>Claims, observations and decision brief</summary>
+ <p class="muted">Each claim can have multiple observations with a distinct result, source, test scope and attribution. Missing evidence stays unresolved. Contradictions are surfaced, not automatically converted to a go/no-go verdict.</p>
+ <div id="trace-assertions" class="trace-assertions"></div>
+ <div id="trace-claims" class="trace-claims"></div>
+ <button type="button" id="trace-add-claim" class="btn secondary">Add engineering claim</button>
+ <div class="trace-management"><h3>Optional management decision (user-supplied only)</h3>
+ <label>Decision or disposition <input type="text" id="trace-management-decision" placeholder="Not recorded / management's decision"></label>
+ <label>Responsible decision-maker <input type="text" id="trace-management-owner" placeholder="Name or responsible role"></label>
+ <label>Management rationale <textarea id="trace-management-rationale" rows="2" placeholder="Basis and accepted limitations; do not infer management approval"></textarea></label></div>
+ <div class="trace-actions"><button type="button" id="trace-save" class="btn">Save decision trace &amp; refresh brief</button><button type="button" id="trace-export" class="btn secondary">Export decision record (JSON)</button></div>
+ <p id="trace-feedback" aria-live="polite" class="muted"></p>
+ <div id="trace-brief" class="trace-brief" aria-label="Evidence-qualified decision brief"></div>
+</details></div>
+<details class="legacy-note"><summary>Optional · Existing single-scenario working note</summary><div class="investigation-panel">
+ <div id="investigation-context" class="investigation-context">Select a scenario from the <a href="./risk-control-library.html">Risk &amp; Control Library</a> to prefill its engineering claim and technical challenge, or document a standalone investigation.</div>
+ <form id="evidence-form">
+ <label for="evidence-risk">Scenario <select id="evidence-risk"><option value="">General architecture / no scenario</option></select></label>
+ <div class="step-nav" aria-label="Investigation steps"><span id="step-count" aria-live="polite">Step 1 of 3</span><div class="step-dots" aria-hidden="true"><i class="active"></i><i></i><i></i></div></div>
+ <div class="evidence-step"><strong>1 · What did you expect?</strong>
+ <label for="evidence-claim">Engineering claim <textarea id="evidence-claim" rows="2" required placeholder="The specific behavior or safeguard the architecture should achieve"></textarea></label>
+ <label for="evidence-scope">Architecture and scope <textarea id="evidence-scope" rows="2" placeholder="The workflow, effective authority, environment, revisions and period examined"></textarea></label></div>
+ <div class="evidence-step"><strong>2 · What actually happened?</strong>
+ <label for="evidence-source">Observed results and supporting evidence <textarea id="evidence-source" rows="3" placeholder="What happened during a test or review? Identify independent platform records, artifacts and dates. Do not paste suggested tests here."></textarea></label>
+ <label for="evidence-contrary">Contrary observations or unsuccessful challenges <textarea id="evidence-contrary" rows="2" placeholder="An observed exception, failed negative test, contradiction — or tests attempted with no contrary result"></textarea></label></div>
+ <div class="evidence-step"><strong>3 · What would you change or investigate next?</strong>
+ <label for="evidence-conclusion">Provisional conclusion <select id="evidence-conclusion"><option value="unverified">Not established</option><option value="qualified">Supported with qualifications</option><option value="supported">Supported within stated scope</option><option value="contradicted">Contradicted by evidence</option></select></label>
+ <label for="evidence-action">Decision, alternative or next investigation <textarea id="evidence-action" rows="2" placeholder="What should change, be tested, or remain in place?"></textarea></label></div>
+ <details class="evidence-advanced"><summary>Advanced documentation · evidence limits and reliability</summary>
+ <label for="evidence-limits">Evidence reliability, missing populations and limitations <textarea id="evidence-limits" rows="2" placeholder="What remains uncertain? What sources, populations, bypass paths or operating periods have not been verified?"></textarea></label>
+ <p class="muted">Suggested negative tests from the Library are prompts for investigation, never evidence that a test occurred. All observations and conclusions are user-entered.</p>
+ </details>
+ <div class="step-controls"><button class="btn secondary" id="step-prev" type="button">Back</button><button class="btn" id="step-next" type="button">Next step</button></div>
+ <div class="evidence-actions">
+  <button class="btn" type="submit">Save working conclusion</button>
+  <button class="btn secondary" type="button" id="evidence-export">Export working note (JSON)</button>
+  <button class="btn subtle" type="button" id="evidence-clear">Clear this note</button>
+ </div>
+ <p id="evidence-message" class="evidence-message" aria-live="polite"></p>
+ </form>
+ <div id="evidence-output" class="evidence-output" hidden></div>
+</div></details></section>
+<section class="section note"><strong>Scope and conclusion boundary.</strong> These are illustrative investigation areas, not implemented company controls. Selecting safeguards in the Risk Assessment does not verify their effectiveness. <a href="./sdlc-assessment.html">Start with the architecture-specific assessment →</a></section></details></main><script src="./field-guide-session.js"></script><script src="./sdlc-risk-data.js"></script><script src="./decision-trace.js"></script><script>
+(function(){
+'use strict';
+function riskId(){return window.FGSession?.selectedRisk?.()||null;}
+function mappedRisks(domain){return Object.entries(FGSession.domains).filter(([id,targets])=>targets.includes(domain)).map(([id])=>id).sort((a,b)=>Number(a.slice(1))-Number(b.slice(1)));}
+function renderCrosswalks(){
+ document.querySelectorAll('.assurance-domain').forEach(el=>{
+  const target=el.querySelector('.as-related-links');if(!target)return;
+  target.replaceChildren();
+  mappedRisks(el.id).forEach((id,i)=>{
+   if(i)target.appendChild(document.createTextNode(' · '));
+   const a=document.createElement('a');a.href='./risk-control-library.html?risk='+encodeURIComponent(id)+'#'+id;a.textContent=id;target.appendChild(a);
+  });
+ });
+}
+function openDomainFromHash(){
+ const id=decodeURIComponent(location.hash.slice(1));
+ if(!/^AS-0[1-8]$/.test(id))return;
+ const el=document.getElementById(id);if(!el)return;
+ const group=el.closest('.assurance-cluster');if(group)group.open=true;
+ el.open=true;
+ requestAnimationFrame(()=>el.scrollIntoView({block:'start',behavior:'auto'}));
+}
+function connectTestingLinks(){
+ const id=riskId();if(!id)return;
+ document.querySelectorAll('a[href^="./assurance-testing.html"]').forEach(link=>{
+  const url=new URL(link.getAttribute("href"),location.href);
+  link.setAttribute("href","./assurance-testing.html?risk="+encodeURIComponent(id)+url.hash);
+ });
+ const record=(window.SDLCRiskRecords||[]).find(r=>r.id===id);if(!record)return;
+ for(const target of FGSession.domains[id]||[]){
+  const detail=document.querySelector("#"+target+" .assurance-detail");if(!detail)continue;
+  const context=document.createElement("div");context.className="as-example";
+  const label=document.createElement("strong");label.textContent="Investigating "+id+" · "+record.title;
+  const p=document.createElement("p");p.textContent="Suggested challenge (not a test result): "+record.negativeTest;
+  const back=document.createElement("a");back.href="./risk-control-library.html?risk="+encodeURIComponent(id)+"#"+id;back.textContent="Return to "+id+" in the Risk Library";
+  context.append(label,p,back);detail.prepend(context);
+ }
+}
+function renderRiskFocus(){
+ const id=riskId();if(!id)return;
+ const targets=FGSession.domains[id]||[];
+ const main=document.querySelector('main'),el=document.createElement('div');
+ el.className='domain-focus';el.setAttribute('aria-label','Current investigation');
+ const title=document.createElement('strong');title.textContent='Investigating '+id;
+ const p=document.createElement('p');p.textContent='Suggested assurance domains for this scenario (illustrative): ';
+ targets.forEach((target,i)=>{
+  if(i)p.append(' · ');
+  const a=document.createElement('a');a.href='#'+target;a.textContent=target;p.appendChild(a);
+ });
+ const r=(window.SDLCRiskRecords||[]).find(x=>x.id===id);
+ if(r){
+  const claim=document.createElement('p');const b=document.createElement('strong');b.textContent='Engineering claim to challenge: ';claim.append(b,document.createTextNode(r.objective));
+  const negative=document.createElement('p');negative.textContent='Test to consider: '+r.negativeTest;
+  el.append(title,claim,negative,p);
+ }else el.append(title,p);
+ const toNotes=document.createElement('a');toNotes.href='#investigation';toNotes.textContent='Document evidence and conclusion →';el.append(toNotes);
+ main.insertBefore(el,main.children[1]||null);
+}
+
+function setupEvidenceForm(){
+ const riskRecords=window.SDLCRiskRecords||[];
+ const $=id=>document.getElementById(id);
+ const values=['risk','conclusion','claim','scope','source','contrary','limits','action'];
+ const storageKey=id=>'field-guide-v35-evidence-'+(id||'general');
+ const riskOption=$('evidence-risk');
+ riskRecords.slice().sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1))).forEach(r=>{
+  const opt=document.createElement('option');opt.value=r.id;opt.textContent=r.id+' · '+r.title;riskOption.append(opt);
+ });
+ const labels={supported:'Supported within stated scope',qualified:'Supported with qualifications',contradicted:'Contradicted by evidence',unverified:'Not established'};
+ function selected(){return riskRecords.find(r=>r.id===riskOption.value)||null;}
+ function keyFor(id){return 'evidence-'+id;}
+ function readFields(){return Object.fromEntries(values.map(key=>[key,$(keyFor(key)).value.trim()]));}
+ function writeFields(p){for(const key of values)$(keyFor(key)).value=p?.[key]||'';$('evidence-conclusion').value=p?.conclusion||'unverified';}
+ function saved(id){try{return JSON.parse(sessionStorage.getItem(storageKey(id))||'null');}catch{return null;}}
+ function profile(){try{return FGSession.read()?.profile||null;}catch{return null;}}
+ function context(){
+  const r=selected(),el=$('investigation-context');
+  if(!r){el.textContent='General architecture investigation. State an explicit engineering claim and the scope of evidence. You can select a risk scenario above.';return;}
+  el.replaceChildren();
+  const h=document.createElement('strong');h.textContent=r.id+' · '+r.title;
+  const q=document.createElement('p');q.textContent='Challenge: '+r.challenge;
+  const n=document.createElement('p');n.textContent='Suggested test (not observed evidence): '+r.negativeTest;
+  const link=document.createElement('a');link.href='./risk-control-library.html?risk='+r.id+'#'+r.id;link.textContent='Review engineering alternatives and complete technical record →';
+  el.append(h,q,n,link);
+ }
+ function load(id){
+  const r=selected();const prior=saved(id);
+  writeFields(prior||{risk:id,conclusion:'unverified',claim:r?.objective||'',scope:'',source:'',contrary:'',limits:'',action:''});
+  context();showSaved(prior);showStep(0);
+ }
+ function showSaved(p){
+  const out=$('evidence-output');out.replaceChildren();
+  if(!p){out.hidden=true;return;}
+  out.hidden=false;
+  const h=document.createElement('h3');h.textContent='Working conclusion · '+labels[p.conclusion||'unverified'];
+  const note=document.createElement('p');note.textContent='Self-documented educational analysis — not independently verified.';
+  out.append(h,note);
+  for(const [k,title] of [['claim','Claim'],['scope','Scope'],['source','Observed evidence'],['contrary','Contrary evidence'],['limits','Limitations'],['action','Decision / next investigation']]){
+   const d=document.createElement('p'),strong=document.createElement('strong');strong.textContent=title+': ';d.append(strong,document.createTextNode(p[k]||'Not documented'));out.append(d);
+  }
+ }
+ function validateEvidence(p){
+  if(!p.claim)return 'State what the architecture was expected to do.';
+  if(p.conclusion==='unverified')return '';
+  if(!p.scope||!p.source)return 'A supported, qualified or contradicted conclusion requires documented architecture/scope and actual observed evidence. Otherwise select Not established.';
+  if(p.conclusion==='qualified'&&!p.limits)return 'A qualified conclusion must identify the limitation or unresolved uncertainty. Expand Advanced documentation to describe the qualification.';
+  if(p.conclusion==='supported'&&(!p.contrary||!p.limits))return 'A supported conclusion requires contrary/failure testing and documented limits on reliance. Expand Advanced documentation for the latter.';
+  if(p.conclusion==='contradicted'&&!p.contrary)return 'A contradicted conclusion requires an observed conflicting result, not just a hypothetical failure scenario.';
+  return '';
+ }
+
+ const steps=[...document.querySelectorAll('#evidence-form .evidence-step')];
+ let currentStep=0;
+ function showStep(index){
+  currentStep=Math.max(0,Math.min(2,index));
+  steps.forEach((el,i)=>{el.hidden=i!==currentStep;});
+  const advanced=document.querySelector('.evidence-advanced');
+  advanced.hidden=currentStep!==2;
+  document.querySelector('.evidence-actions').hidden=currentStep!==2;
+  $('step-count').textContent='Step '+(currentStep+1)+' of 3';
+  document.querySelectorAll('.step-dots i').forEach((dot,i)=>dot.classList.toggle('active',i===currentStep));
+  $('step-prev').hidden=currentStep===0;
+  $('step-next').hidden=currentStep===2;
+ }
+ function navigateStep(index){
+  showStep(index);
+  $('step-count').scrollIntoView({block:'nearest',behavior:'auto'});
+ }
+ $('step-prev').addEventListener('click',()=>navigateStep(currentStep-1));
+ $('step-next').addEventListener('click',()=>navigateStep(currentStep+1));
+ showStep(0);
+ riskOption.addEventListener('change',()=>{load(riskOption.value);$('evidence-message').textContent='';});
+ $('evidence-form').addEventListener('submit',e=>{
+  e.preventDefault();const p=readFields();p.risk=riskOption.value;p.architecture=profile();p.disclaimer='Self-entered educational note; no platform verification or formal assurance opinion.';
+  if(!p.claim){$('evidence-message').textContent='State the engineering claim before saving.';return;}
+  const error=validateEvidence(p);
+  if(error){showStep(error.includes('State what')?0:error.includes('scope')||error.includes('observed evidence')?1:2);
+   if(error.includes('Advanced documentation')){document.querySelector('.evidence-advanced').open=true;}
+   $('evidence-message').textContent=error;return;}
+  try{sessionStorage.setItem(storageKey(p.risk),JSON.stringify(p));$('evidence-message').textContent='Working note saved in this browser session only.';}
+  catch{$('evidence-message').textContent='Local session storage unavailable; copy or export the note instead.';}
+  showSaved(p);
+ });
+ $('evidence-clear').addEventListener('click',()=>{
+  const id=riskOption.value;try{sessionStorage.removeItem(storageKey(id));}catch{}
+  load(id);$('evidence-message').textContent='Working note cleared for the selected scenario.';
+ });
+ $('evidence-export').addEventListener('click',()=>{
+  const p={...readFields(),risk:riskOption.value,architecture:profile(),validationMessage:'',disclaimer:'Unverified self-entered educational investigation note. Not an assurance report, independent platform evidence, or authorization.'};
+  p.validationMessage=validateEvidence(p)||'Self-entered working note; supporting evidence has not been independently verified.';
+  const blob=new Blob([JSON.stringify(p,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='field-guide-investigation-'+(p.risk||'general')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('evidence-message').textContent='Exported working note. The content has not been independently verified.';
+ });
+ const requested=riskId();
+ if(requested&&riskRecords.some(r=>r.id===requested))riskOption.value=requested;
+ load(riskOption.value);
+}
+
+function setupDecisionTrace(){
+ const $=id=>document.getElementById(id), decision=FGSession.readDecision();
+ const trace=$('decision-trace');if(!decision){
+  $('decision-context').textContent='Start at Risk Assessment to select a specific engineering decision. Existing per-risk notes remain available below.';
+  $('trace-workspace').hidden=true;return;
+ }
+ $('decision-context').textContent=decision.title+' · Decides: '+(decision.authority?.decider||'not stated')+' · Executes: '+(decision.authority?.executor||'not stated')+' · Scope: '+(decision.authority?.scope||'not stated');
+ const claims=Array.isArray(decision.claims)?decision.claims:[];
+ const claimsEl=$('trace-claims');
+ const escape=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+ const assertEl=$('trace-assertions');
+ if(decision.assertedSafeguards?.length){
+  const h=document.createElement('strong');h.textContent='Management-asserted safeguards · no verification implied';
+  const p=document.createElement('p');p.textContent=decision.assertedSafeguards.join(' · ');
+  assertEl.append(h,p);
+ }
+ function drawClaims(){
+  claimsEl.innerHTML=claims.map((c,i)=>{
+   const observations=(c.observations||[]).map((o,j)=>'<div class="trace-observation" data-obs="'+j+'"><div class="trace-row"><strong>Observation '+(j+1)+'</strong><button type="button" class="trace-remove-observation" data-claim="'+i+'" data-obs="'+j+'">Remove</button></div>'+
+   '<label>Reported result <select class="obs-status" data-claim="'+i+'" data-obs="'+j+'">'+Object.entries(FGDecision.statuses).map(([key,label])=>'<option value="'+key+'"'+(key===o.status?' selected':'')+'>'+escape(label)+'</option>').join('')+'</select></label>'+
+   '<label>What was observed? <textarea class="obs-result" data-claim="'+i+'" data-obs="'+j+'" rows="2" placeholder="Actual observation, not proposed test">'+escape(o.result||'')+'</textarea></label>'+
+   '<div class="trace-two"><label>Source / reference <input class="obs-source" data-claim="'+i+'" data-obs="'+j+'" value="'+escape(o.source||'')+'" placeholder="Platform log, screenshot, test report"></label><label>Test scope <input class="obs-scope" data-claim="'+i+'" data-obs="'+j+'" value="'+escape(o.scope||'')+'" placeholder="Identity, API route, PR/revision, time"></label></div>'+
+   '<label>Attribution / observer <input class="obs-attribution" data-claim="'+i+'" data-obs="'+j+'" value="'+escape(o.attribution||'')+'" placeholder="Who reported or performed the observation?"></label></div>').join('');
+   const state=FGDecision.classify(c);
+   return '<article class="trace-claim" data-claim="'+i+'"><div class="trace-row"><strong>Claim '+(i+1)+'</strong><button type="button" class="trace-remove-claim" data-claim="'+i+'">Remove claim</button></div>'+
+   '<label>What must be true? <textarea class="claim-text" data-claim="'+i+'" rows="2" placeholder="Specific, falsifiable engineering claim">'+escape(c.text||'')+'</textarea></label>'+
+   '<p class="trace-status">'+escape(state.label)+' · '+(state.incomplete?' '+state.incomplete+' observations missing provenance/scope':'No observations independently verified')+'</p>'+
+   '<div class="trace-observations">'+observations+'</div><button type="button" class="trace-add-observation btn secondary" data-claim="'+i+'">Add observation</button></article>';
+  }).join('');
+ }
+ function capture(){
+  claimsEl.querySelectorAll('.claim-text').forEach(el=>{const c=claims[Number(el.dataset.claim)];if(c)c.text=el.value.trim();});
+  claimsEl.querySelectorAll('.trace-observation').forEach(node=>{
+   const index=Number(node.closest('.trace-claim').dataset.claim),j=Number(node.dataset.obs),o=claims[index]?.observations?.[j];if(!o)return;
+   for(const [field,css] of [['status','.obs-status'],['result','.obs-result'],['source','.obs-source'],['scope','.obs-scope'],['attribution','.obs-attribution']])o[field]=node.querySelector(css).value.trim();
+  });
+ }
+ function management(){
+  return {decision:$('trace-management-decision').value.trim(),owner:$('trace-management-owner').value.trim(),rationale:$('trace-management-rationale').value.trim()};
+ }
+ const previous=decision.management||{};
+ for(const [key,id] of [['decision','trace-management-decision'],['owner','trace-management-owner'],['rationale','trace-management-rationale']])$(id).value=previous[key]||'';
+ function persist(){
+  capture();decision.claims=claims;decision.management=management();FGSession.saveDecision(decision);return decision;
+ }
+ function brief(){
+  const data=FGDecision.summarize(decision),el=$('trace-brief');el.replaceChildren();
+  const title=document.createElement('h3');title.textContent='Evidence-qualified decision brief';el.append(title);
+  const description=document.createElement('p');description.textContent=data.question;el.append(description);
+  const options=document.createElement('p');options.textContent='Alternatives: '+(data.alternatives.join(' · ')||'Not documented');el.append(options);
+  const scope=document.createElement('p');scope.textContent='Authority boundary: '+(data.authority.scope||'Not documented');el.append(scope);
+  for(const c of data.claims){
+   const row=document.createElement('div');row.className='trace-brief-claim';
+   const h=document.createElement('strong');h.textContent=c.claim||'Claim not documented';
+   const status=document.createElement('p');status.textContent=c.assessment.label;
+   const lineage=document.createElement('p');lineage.textContent=c.assessment.contrary?'Decision implication: reported contradiction requires investigation before relying on this claim.':c.assessment.supportive?'Decision implication: reported support only covers the stated source and scope; other paths remain unresolved.':'Decision implication: claim is not established; additional evidence is needed.';
+   row.append(h,status,lineage);
+   for(const o of c.observations){
+    const detail=document.createElement('p');detail.textContent='Reported '+(FGDecision.statuses[o.status]||'observation')+': '+(o.result||'No observation detail')+' | Source: '+(o.source||'Missing')+' | Scope: '+(o.scope||'Missing')+' | By: '+(o.attribution||'Missing');
+    row.append(detail);
+   }
+   el.append(row);
+  }
+  if(!data.claims.length){const p=document.createElement('p');p.textContent='No engineering claims documented. This decision remains unresolved.';el.append(p);}
+  const managementLine=document.createElement('p');managementLine.textContent='Management decision (entered, not independently verified): '+(data.management.decision||'None documented')+' | Owner: '+(data.management.owner||'Not documented')+' | Rationale: '+(data.management.rationale||'Not documented');el.append(managementLine);
+  const note=document.createElement('p');note.className='muted';note.textContent=data.evidenceBoundary;el.append(note);
+ }
+ $('trace-add-claim').addEventListener('click',()=>{capture();claims.push({id:FGDecision.id('claim'),text:'',observations:[]});drawClaims();});
+ claimsEl.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;capture();
+  const i=Number(b.dataset.claim),j=Number(b.dataset.obs);
+  if(b.classList.contains('trace-add-observation')){claims[i].observations.push({id:FGDecision.id('observation'),status:'unknown',result:'',source:'',scope:'',attribution:''});}
+  if(b.classList.contains('trace-remove-observation'))claims[i].observations.splice(j,1);
+  if(b.classList.contains('trace-remove-claim'))claims.splice(i,1);
+  drawClaims();
+ });
+ $('trace-save').addEventListener('click',()=>{
+  persist();drawClaims();brief();$('trace-feedback').textContent='Decision trace saved in this browser session. Observations have not been authenticated.';
+ });
+ $('trace-export').addEventListener('click',()=>{
+  persist();drawClaims();brief();
+  const record=FGDecision.exportRecord(decision,FGSession.read()?.profile);
+  const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='engineering-decision-record.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  $('trace-feedback').textContent='Exported structured decision record. User-entered evidence remains unverified.';
+ });
+ if(!claims.length){claims.push({id:FGDecision.id('claim'),text:'',observations:[]});}
+ drawClaims();brief();
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ renderCrosswalks();renderRiskFocus();connectTestingLinks();setupEvidenceForm();setupDecisionTrace();
+ openDomainFromHash();
+});
+function openInvestigation(){if(['#investigation','#decision-reconstruction-v021','#decision-trace'].includes(location.hash))document.getElementById('optional-investigation').open=true;} window.addEventListener('hashchange',()=>{openDomainFromHash();openInvestigation();}); document.addEventListener('DOMContentLoaded',openInvestigation);
+})();
+</script><footer><div class="wrap">Independent educational research and illustrative scenarios · Not a certified framework, assurance opinion, or verified assessment of any organization. <a href="./field-guide.html#methods">Methodology &amp; Sources</a></div></footer></body></html>
