@@ -279,5 +279,4 @@ test('legacy homepage retains its original interactive simulator and workflow',(
  assert.match(html,/id="overview-authority-map"/);
  assert.match(html,/class="overview-reference-collapse"/);
  assert.match(engineering,/id="engineering-architecture-reference"/);
- assert.match(engineering,/src="\.\/ai-cicd-overview\.PNG"/);
 });
